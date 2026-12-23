@@ -373,4 +373,3 @@ Suivi quotidien : objectif de la journée, dépendances et blocages. Revue hebdo
 Simplifications proposées : commande directe, rapprochement B2B manuel, règlements constatés et rapprochés manuellement, transport renseigné sans optimisation, notifications internes et tableaux de bord essentiels. Les exigences P0 sont couvertes dans une matrice de périmètre ou font l’objet d’une dérogation signée.
 
 Évolutions à planifier séparément : assistant IA, voix libre, intégration automatique des paiements, notifications externes et fonctions avancées B2B ou logistiques. Une demande de report précise le ticket, le besoin non couvert, la solution temporaire, le risque, la validation et la version cible.
-
