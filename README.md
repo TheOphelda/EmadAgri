@@ -48,6 +48,8 @@ Le parcours acheteur part d’une fiche du catalogue : quantité, récupération
 
 Le producteur retrouve ses commandes dans `/producteur/commandes` et peut les confirmer, démarrer leur préparation, les marquer prêtes ou refuser une demande avant acceptation. Le suivi acheteur reflète les mêmes états. Voir [les règles des commandes producteur](docs/commandes-producteur.md).
 
+Les commandes prêtes disposent du retrait et de la livraison : proposition de transport et de frais, accord acheteur, remise ou départ avec sortie de stock unique, puis confirmation de réception. Voir [les règles du retrait et de la livraison](docs/retrait-livraison.md). Le règlement reste séparé.
+
 La base PWA comprend un manifeste, des icônes et un service worker actif en production. L’installation sur téléphone nécessite HTTPS ; `localhost` permet les essais sur ordinateur. Un écran doit avoir été chargé avant de pouvoir être relu hors connexion. Les disponibilités du prototype sont fictives.
 
 Voir [les choix techniques et les points de raccordement](docs/frontend-mobile.md).

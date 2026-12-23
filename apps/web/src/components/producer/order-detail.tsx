@@ -9,6 +9,8 @@ import { OrderTimeline } from "@/components/orders/order-timeline";
 import { isProducerOrder } from "@/lib/producer/orders";
 import { money, number } from "@/lib/utils";
 import { ProducerOrderActions } from "./order-actions";
+import { FulfillmentPanel } from "@/components/orders/fulfillment-panel";
+import { hasFulfillment } from "@/lib/orders/fulfillment";
 
 export function ProducerOrderDetail({ id }: { id: string }) {
   const { orders, lots, loaded, error, refresh } = useDemoStock();
@@ -32,7 +34,9 @@ export function ProducerOrderDetail({ id }: { id: string }) {
       </div>
     );
   const lot = lots.find((item) => item.id === order.lotId);
-  const index = ["reserved", "confirmed", "preparing", "ready"].indexOf(order.status);
+  const index = ["awaiting_receipt", "in_delivery", "delivered"].includes(order.status)
+    ? 4
+    : ["reserved", "confirmed", "preparing", "ready"].indexOf(order.status);
   return (
     <div className="page-content producer-orders-page">
       <Link href="/producteur/commandes" className="back-link">
@@ -44,7 +48,7 @@ export function ProducerOrderDetail({ id }: { id: string }) {
           <h1>{order.reference}</h1>
           <p>Créée le {orderDate(order.createdAt)}</p>
         </div>
-        <OrderStatus status={order.status} producer />
+        <OrderStatus status={order.status} producer mode={order.mode} />
       </div>
       {order.status !== "cancelled" && (
         <ol className="producer-order-progress" aria-label="Avancement de la commande">
@@ -68,11 +72,17 @@ export function ProducerOrderDetail({ id }: { id: string }) {
             <span>
               {order.mode === "pickup"
                 ? `Retrait à ${order.product.town}`
-                : "Livraison demandée · tarif à convenir"}
+                : order.deliveryPlan
+                  ? `Transport : ${money(order.deliveryPlan.costXof)} · ${order.deliveryPlan.status === "accepted" ? "accepté" : "à valider"}`
+                  : "Livraison demandée · tarif à convenir"}
             </span>
           </div>
         </div>
-        <ProducerOrderActions key={order.id} order={order} refresh={refresh} />
+        {hasFulfillment(order) ? (
+          <FulfillmentPanel key={order.id} order={order} role="producer" refresh={refresh} />
+        ) : (
+          <ProducerOrderActions key={order.id} order={order} refresh={refresh} />
+        )}
         <div className="producer-order-details-rest">
           <section className="producer-order-section">
             <h2>La demande</h2>
@@ -96,29 +106,41 @@ export function ProducerOrderDetail({ id }: { id: string }) {
             </dl>
             <p className="producer-small-note">Hors transport. Aucun règlement enregistré.</p>
           </section>
-          <section className="producer-order-section">
-            <h2>{order.mode === "pickup" ? "Retrait chez le producteur" : "Livraison demandée"}</h2>
-            <p>
-              {order.mode === "pickup"
-                ? `${order.product.town}, ${order.product.region}. Le point exact et le créneau restent à convenir.`
-                : order.address}
-            </p>
-            {order.mode === "delivery_request" && (
-              <p>Le tarif et l’organisation du transport restent à confirmer séparément.</p>
-            )}
-            {order.note && (
-              <div className="producer-buyer-note">
-                <span>Précision de l’acheteur</span>
-                <p>{order.note}</p>
-              </div>
-            )}
-          </section>
+          {!hasFulfillment(order) && (
+            <section className="producer-order-section">
+              <h2>
+                {order.mode === "pickup" ? "Retrait chez le producteur" : "Livraison demandée"}
+              </h2>
+              <p>
+                {order.mode === "pickup"
+                  ? `${order.product.town}, ${order.product.region}. Le point exact et le créneau restent à convenir.`
+                  : order.address}
+              </p>
+              {order.mode === "delivery_request" && (
+                <p>Le tarif et l’organisation du transport restent à confirmer séparément.</p>
+              )}
+              {order.note && (
+                <div className="producer-buyer-note">
+                  <span>Précision de l’acheteur</span>
+                  <p>{order.note}</p>
+                </div>
+              )}
+            </section>
+          )}
+          {hasFulfillment(order) && order.note && (
+            <section className="producer-order-section">
+              <h2>Précision de l’acheteur</h2>
+              <p>{order.note}</p>
+            </section>
+          )}
           <section className="producer-order-section">
             <h2>Réservation du lot</h2>
             <p>
-              {order.status === "cancelled"
-                ? "La quantité de cette commande a été libérée."
-                : `${number(order.quantityKg)} kg restent réservés pour cette commande. Confirmer ou préparer ne réduit pas le stock une deuxième fois.`}
+              {order.stockOutAt
+                ? `Les ${number(order.quantityKg)} kg ont quitté le stock le ${orderDate(order.stockOutAt)}. Cette quantité n’est plus réservée.`
+                : order.status === "cancelled"
+                  ? "La quantité de cette commande a été libérée."
+                  : `${number(order.quantityKg)} kg restent réservés pour cette commande. Confirmer ou préparer ne réduit pas le stock une deuxième fois.`}
             </p>
             {lot && (
               <dl className="producer-stock-snapshot">

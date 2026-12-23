@@ -13,7 +13,26 @@ export type OrderCommand = OrderSelection & {
   expectedVersion: number;
   expectedPricePerKg: number;
 };
-export type OrderStage = "reserved" | "confirmed" | "preparing" | "ready" | "cancelled";
+export type OrderStage =
+  | "reserved"
+  | "confirmed"
+  | "preparing"
+  | "ready"
+  | "awaiting_receipt"
+  | "in_delivery"
+  | "delivered"
+  | "cancelled";
+export type DeliveryPlan = {
+  id: string;
+  organizer: "producer" | "partner";
+  carrierName: string;
+  costXof: number;
+  plannedAtLocal: string;
+  status: "pending" | "accepted" | "changes_requested";
+  proposedAt: string;
+  acceptedAt?: string;
+  changeReason?: string;
+};
 export type OrderActivity = {
   id: string;
   status: OrderStage;
@@ -22,6 +41,7 @@ export type OrderActivity = {
   actorName: string;
   role: "buyer" | "producer";
   note: string;
+  kind?: "delivery_proposed" | "delivery_accepted" | "delivery_change_requested";
 };
 export type DemoOrder = {
   id: string;
@@ -42,6 +62,12 @@ export type DemoOrder = {
   mode: CollectionMode;
   address: string;
   note: string;
+  deliveryPlan?: DeliveryPlan;
+  pickupPoint?: string;
+  handoverReference?: string;
+  stockOutAt?: string;
+  stockOutEventId?: string;
+  receivedAt?: string;
 };
 export const demoBuyerId = "BUYER-DEMO-01";
 export const orderReference = (id: string) => `CMD-${id.slice(0, 8).toUpperCase()}`;

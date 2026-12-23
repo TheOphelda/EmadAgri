@@ -25,7 +25,7 @@ export type StockEvent = {
   lotId: string;
   product: string;
   producer: string;
-  kind: OperationKind;
+  kind: OperationKind | "order_out";
   beforeKg: number;
   afterKg: number;
   reservedKg: number;
@@ -37,11 +37,15 @@ export type StockEvent = {
   authorId: string;
   authorName: string;
   createdAt: string;
+  orderId?: string;
+  authorRole?: "agent" | "producer";
+  reservedAfterKg?: number;
 };
-export const operationNames: Record<OperationKind, string> = {
+export const operationNames: Record<StockEvent["kind"], string> = {
   verification: "Vérification terrain",
   correction: "Correction d’inventaire",
   loss: "Perte de stock",
+  order_out: "Sortie de commande",
 };
 export const methods = { weighing: "Pesée sur place", inventory: "Inventaire physique" };
 export const initialAgentLots: AgentLot[] = demoLots.map((lot) => ({ ...lot, version: 1 }));

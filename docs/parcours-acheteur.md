@@ -43,7 +43,7 @@ Le [suivi producteur](commandes-producteur.md) ajoute les états Confirmée, En 
 
 L’annulation demande une confirmation explicite. Elle ne libère que la quantité de la commande concernée, conserve les autres réservations et ne modifie pas le stock physique. L’état annulé et sa date sont conservés. Une deuxième annulation de la même commande ne restitue pas de nouveau du stock.
 
-Le prototype n’a pas de consommation de stock, de livraison effective ou de règlement. Il ne propose donc pas d’annuler une quantité déjà livrée ou consommée. Le contrat serveur devra définir ces transitions et leurs autorisations avant activation réelle.
+Le [suivi du retrait et de la livraison](retrait-livraison.md) ajoute une sortie de stock simulée à la remise ou au départ. Il ne propose pas d’annuler une quantité déjà remise ou expédiée. Les annulations après acceptation, retours et règlements doivent être définis dans le contrat serveur avant activation réelle.
 
 ## Quantités et montants
 
@@ -55,7 +55,7 @@ Aucune commission, taxe supplémentaire, remise ou frais de transport n’est in
 
 ## Retrait et livraison
 
-Le retrait chez le producteur est le choix initial. La localité du lot est affichée ; le point exact et le créneau restent à convenir. La demande de livraison nécessite un lieu souhaité, mais ne garantit ni un transporteur, ni un tarif, ni un délai. Le montant du transport reste « À confirmer » dans le récapitulatif et le détail.
+Le retrait chez le producteur est le choix initial. La localité du lot est affichée ; le point exact est précisé lors de la remise. La demande de livraison nécessite un lieu souhaité, mais ne garantit ni un transporteur, ni un tarif, ni un délai. Le montant du transport reste « À confirmer » à la réservation. Une proposition distincte d’organisation et de frais est ensuite soumise à l’accord de l’acheteur lorsque la commande est prête. La réception complète est confirmée séparément par l’acheteur, sans paiement.
 
 Les coordonnées et notes de test sont conservées uniquement dans le navigateur. Le parcours n’ajoute pas de collecte de téléphone ou d’adresse à la connexion ; les profils réels et les contacts nécessaires devront venir des API. Utiliser des données fictives dans cette démonstration.
 

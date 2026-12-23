@@ -5,6 +5,7 @@ import "./auth.css";
 import "./agent.css";
 import "./buyer.css";
 import "./producer.css";
+import "./fulfillment.css";
 import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {

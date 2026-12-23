@@ -10,6 +10,8 @@ import { demoBuyerId } from "@/lib/buyer/types";
 import { money, number } from "@/lib/utils";
 import { orderDate, OrderProduct, OrderStatus } from "./order-common";
 import { OrderTimeline } from "@/components/orders/order-timeline";
+import { FulfillmentPanel } from "@/components/orders/fulfillment-panel";
+import { hasFulfillment } from "@/lib/orders/fulfillment";
 
 export function OrderDetail({ id }: { id: string }) {
   const { orders, loaded, error: storageError, refresh } = useDemoStock();
@@ -75,7 +77,7 @@ export function OrderDetail({ id }: { id: string }) {
           <h1>{order.reference}</h1>
           <p>Créée le {orderDate(order.createdAt)}</p>
         </div>
-        <OrderStatus status={order.status} />
+        <OrderStatus status={order.status} mode={order.mode} />
       </div>
       {cancelled && (
         <p role="status" className="buyer-cancel-result">
@@ -86,53 +88,72 @@ export function OrderDetail({ id }: { id: string }) {
       <div className="buyer-checkout-grid">
         <div className="buyer-checkout-main">
           <OrderProduct product={order.product} quantityKg={order.quantityKg} />
-          <section className="buyer-order-section">
-            <h2>
-              {
+          {hasFulfillment(order) && (
+            <FulfillmentPanel key={order.id} order={order} role="buyer" refresh={refresh} />
+          )}
+          {!order.stockOutAt && (
+            <section className="buyer-order-section">
+              <h2>
                 {
-                  reserved: "Votre quantité est réservée en démo",
-                  confirmed: "Commande confirmée par le producteur",
-                  preparing: "Votre commande est en préparation",
-                  ready:
-                    order.mode === "pickup"
-                      ? "Commande prête pour retrait"
-                      : "Commande prête pour collecte",
-                  cancelled: "Cette réservation est annulée",
-                }[order.status]
-              }
-            </h2>
-            <p>
-              {
+                  {
+                    reserved: "Votre quantité est réservée en démo",
+                    confirmed: "Commande confirmée par le producteur",
+                    preparing: "Votre commande est en préparation",
+                    ready:
+                      order.mode === "pickup"
+                        ? "Commande prête pour retrait"
+                        : "Commande prête pour collecte",
+                    cancelled: "Cette réservation est annulée",
+                    awaiting_receipt: "Remise en attente de votre confirmation",
+                    in_delivery: "Votre commande est en livraison",
+                    delivered:
+                      order.mode === "pickup" ? "Retrait confirmé" : "Livraison réceptionnée",
+                  }[order.status]
+                }
+              </h2>
+              <p>
                 {
-                  reserved:
-                    "La quantité est déduite du disponible local du lot. Aucun producteur n’a reçu de demande et aucun paiement n’a été effectué.",
-                  confirmed:
-                    "Le producteur de démonstration a accepté la commande. La quantité reste réservée.",
-                  preparing:
-                    "Le producteur prépare les produits dans la démonstration. Le stock reste réservé ; aucun paiement n’est enregistré.",
-                  ready:
-                    "La préparation est terminée dans la démonstration. La remise des produits et le transport ne sont pas encore enregistrés.",
-                  cancelled:
-                    "La quantité réservée par cette commande a été libérée. Les autres réservations du lot sont conservées.",
-                }[order.status]
-              }
-            </p>
-            {order.cancellationReason && <p>Motif : {order.cancellationReason}</p>}
-            {order.cancelledAt && (
-              <p className="buyer-order-date">Annulée le {orderDate(order.cancelledAt)}</p>
-            )}
-          </section>
-          <section className="buyer-order-section">
-            <h2>{order.mode === "pickup" ? "Retrait chez le producteur" : "Livraison demandée"}</h2>
-            <p>
-              {order.mode === "pickup"
-                ? `${order.product.town}, ${order.product.region}. Le point exact et le créneau restent à convenir.`
-                : order.address}
-            </p>
-            {order.mode === "delivery_request" && (
-              <p>Disponibilité et tarif à confirmer. Aucun transport n’est réservé.</p>
-            )}
-          </section>
+                  {
+                    reserved:
+                      "La quantité est déduite du disponible local du lot. Aucun producteur n’a reçu de demande et aucun paiement n’a été effectué.",
+                    confirmed:
+                      "Le producteur de démonstration a accepté la commande. La quantité reste réservée.",
+                    preparing:
+                      "Le producteur prépare les produits dans la démonstration. Le stock reste réservé ; aucun paiement n’est enregistré.",
+                    ready:
+                      "Les produits sont préparés. Le retrait ou le départ doit encore être enregistré.",
+                    awaiting_receipt:
+                      "Le producteur a enregistré la remise dans la démonstration. Confirmez uniquement si vous avez reçu toute la quantité.",
+                    in_delivery:
+                      "Le départ est enregistré dans la démonstration. La confirmation de réception est attendue.",
+                    delivered:
+                      "Votre réception est confirmée. Aucun paiement ni rapprochement de règlement n’est enregistré.",
+                    cancelled:
+                      "La quantité réservée par cette commande a été libérée. Les autres réservations du lot sont conservées.",
+                  }[order.status]
+                }
+              </p>
+              {order.cancellationReason && <p>Motif : {order.cancellationReason}</p>}
+              {order.cancelledAt && (
+                <p className="buyer-order-date">Annulée le {orderDate(order.cancelledAt)}</p>
+              )}
+            </section>
+          )}
+          {!hasFulfillment(order) && (
+            <section className="buyer-order-section">
+              <h2>
+                {order.mode === "pickup" ? "Retrait chez le producteur" : "Livraison demandée"}
+              </h2>
+              <p>
+                {order.mode === "pickup"
+                  ? `${order.product.town}, ${order.product.region}. Le point exact et le créneau restent à convenir.`
+                  : order.address}
+              </p>
+              {order.mode === "delivery_request" && (
+                <p>Disponibilité et tarif à confirmer. Aucun transport n’est réservé.</p>
+              )}
+            </section>
+          )}
           {order.note && (
             <section className="buyer-order-section">
               <h2>Votre précision</h2>
@@ -155,14 +176,32 @@ export function OrderDetail({ id }: { id: string }) {
             </div>
             <div>
               <dt>Transport</dt>
-              <dd>{order.mode === "pickup" ? "Retrait sur place" : "À confirmer"}</dd>
+              <dd>
+                {order.deliveryPlan
+                  ? money(order.deliveryPlan.costXof)
+                  : order.mode === "pickup"
+                    ? "Retrait sur place"
+                    : "À confirmer"}
+              </dd>
             </div>
             <div className="buyer-total">
-              <dt>Montant des produits</dt>
-              <dd>{money(order.productsTotalXof)}</dd>
+              <dt>
+                {order.deliveryPlan
+                  ? order.deliveryPlan.status === "accepted"
+                    ? "Montant prévu"
+                    : "Montant proposé"
+                  : "Montant des produits"}
+              </dt>
+              <dd>{money(order.productsTotalXof + (order.deliveryPlan?.costXof ?? 0))}</dd>
             </div>
           </dl>
-          <p className="buyer-field-hint">Hors transport. Aucun règlement enregistré.</p>
+          <p className="buyer-field-hint">
+            {order.deliveryPlan
+              ? order.deliveryPlan.status === "accepted"
+                ? "Frais de livraison acceptés. Aucun règlement enregistré."
+                : "Frais de livraison soumis à accord. Aucun règlement enregistré."
+              : "Hors transport. Aucun règlement enregistré."}
+          </p>
           <Link href="/catalogue" className="buyer-return-market">
             Revenir au marché
           </Link>
@@ -220,7 +259,7 @@ export function OrderDetail({ id }: { id: string }) {
           {!online && <p className="buyer-field-error">Reconnectez-vous pour annuler.</p>}
         </section>
       )}
-      {order.status !== "reserved" && order.status !== "cancelled" && (
+      {["confirmed", "preparing", "ready"].includes(order.status) && (
         <p className="buyer-local-note">
           La commande a été acceptée. Une demande d’annulation à ce stade doit être traitée avec
           EMAD AGRI ; elle n’est pas activée dans ce prototype.

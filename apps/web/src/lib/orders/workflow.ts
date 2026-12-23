@@ -5,6 +5,9 @@ export const orderLabels: Record<OrderStage, string> = {
   confirmed: "Confirmée",
   preparing: "En préparation",
   ready: "Prête",
+  awaiting_receipt: "Remise à confirmer",
+  in_delivery: "En livraison",
+  delivered: "Réception confirmée",
   cancelled: "Annulée",
 };
 export const activityLabels: Record<OrderStage, string> = {
@@ -12,6 +15,9 @@ export const activityLabels: Record<OrderStage, string> = {
   confirmed: "Commande confirmée par le producteur",
   preparing: "Préparation démarrée",
   ready: "Commande prête",
+  awaiting_receipt: "Remise au retrait enregistrée",
+  in_delivery: "Départ en livraison enregistré",
+  delivered: "Réception confirmée par l’acheteur",
   cancelled: "Réservation annulée, quantité libérée",
 };
 export const orderVersion = (order: DemoOrder) => order.version ?? 1;

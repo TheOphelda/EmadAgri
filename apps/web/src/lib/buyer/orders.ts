@@ -135,6 +135,10 @@ export async function cancelDemoOrder(id: string) {
       throw new BuyerRuleError(
         "Le producteur a déjà accepté cette commande. L’annulation à ce stade doit être traitée avec EMAD AGRI.",
       );
+    if (order.stockOutAt)
+      throw new BuyerRuleError(
+        "Les produits ont déjà quitté le stock. Aucune réservation ne peut être restituée automatiquement.",
+      );
     const lot = await database.lots.get(order.lotId);
     if (!lot)
       throw new BuyerRuleError(

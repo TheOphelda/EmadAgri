@@ -16,7 +16,9 @@ export function OrdersList() {
   const filtered = ownOrders.filter(
     (order) =>
       filter === "all" ||
-      (filter === "reserved" ? order.status !== "cancelled" : order.status === filter),
+      (filter === "reserved"
+        ? !["cancelled", "delivered"].includes(order.status)
+        : order.status === filter),
   );
   return (
     <div className="page-content buyer-page">
@@ -28,6 +30,7 @@ export function OrdersList() {
         {[
           ["all", "Toutes"],
           ["reserved", "En cours"],
+          ["delivered", "Reçues"],
           ["cancelled", "Annulées"],
         ].map(([value, label]) => (
           <button
@@ -63,7 +66,7 @@ export function OrdersList() {
             <Link key={order.id} href={`/commandes/${order.id}`} className="buyer-order-row">
               <div className="buyer-order-top">
                 <span>{order.reference}</span>
-                <OrderStatus status={order.status} />
+                <OrderStatus status={order.status} mode={order.mode} />
               </div>
               <div className="buyer-order-content">
                 <div className="buyer-product-thumb">

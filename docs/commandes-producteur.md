@@ -17,17 +17,20 @@ Les écrans reprennent la charte : DM Sans, vert pétrole, orange pour l’actio
 
 La fiche présente le produit, la quantité et le montant avant l’action de traitement. Sur mobile, celle-ci précède les détails de la demande et l’historique. Sur ordinateur, elle est dans une colonne latérale. Une seule étape suivante est proposée à la fois et chaque changement demande une confirmation explicite.
 
-Le suivi montre uniquement les étapes du parcours implémenté. Il ne présente aucune livraison, réception ou vente clôturée comme réalisée.
+Le suivi de préparation se poursuit par le [retrait et la livraison](retrait-livraison.md), avec remise ou départ puis confirmation de réception distincte. Aucune vente n’est clôturée financièrement.
 
 ## États et actions
 
-| État stocké | Vue producteur | Action disponible                                           |
-| ----------- | -------------- | ----------------------------------------------------------- |
-| `reserved`  | À confirmer    | Confirmer ou refuser avec motif                             |
-| `confirmed` | Confirmée      | Démarrer la préparation                                     |
-| `preparing` | En préparation | Marquer la commande prête                                   |
-| `ready`     | Prête          | Consultation du suivi ; remise et règlement non implémentés |
-| `cancelled` | Annulée        | Consultation du motif et de l’historique                    |
+| État stocké        | Vue producteur     | Action disponible                                |
+| ------------------ | ------------------ | ------------------------------------------------ |
+| `reserved`         | À confirmer        | Confirmer ou refuser avec motif                  |
+| `confirmed`        | Confirmée          | Démarrer la préparation                          |
+| `preparing`        | En préparation     | Marquer la commande prête                        |
+| `ready`            | Prête              | Enregistrer le retrait ou proposer une livraison |
+| `awaiting_receipt` | Remise à confirmer | Attendre la réception acheteur                   |
+| `in_delivery`      | En livraison       | Attendre la réception acheteur                   |
+| `delivered`        | Retirée / Livrée   | Consulter le suivi ; règlement séparé            |
+| `cancelled`        | Annulée            | Consultation du motif et de l’historique         |
 
 Les transitions sont séquentielles. Une commande réservée ne peut pas passer directement à Prête. Une commande annulée ne peut pas être réactivée par une confirmation préparée précédemment.
 
@@ -39,7 +42,7 @@ La réservation existe déjà lorsque le producteur reçoit la commande. Confirm
 
 Le refus avant acceptation annule uniquement la commande concernée et restitue exactement sa quantité au disponible, sans modifier les autres réservations. Le changement de commande, son historique et la restitution sont effectués dans une même transaction locale. Si l’écriture échoue, aucune restitution partielle n’est conservée.
 
-Prête signifie que la quantité entière est préparée. Cela n’enregistre pas une remise au client, une livraison, une consommation de stock ou un règlement. Les livraisons partielles, la remise et le rapprochement restent à définir avec les contrats serveur.
+Prête signifie que la quantité entière est préparée. Cela n’enregistre pas encore une remise au client, un départ, une consommation de stock ou un règlement. La remise ou le départ s’enregistre ensuite dans un parcours distinct et comptabilise la sortie une seule fois. Les livraisons partielles et le rapprochement restent à définir avec les contrats serveur.
 
 ## Cohérence du suivi acheteur
 

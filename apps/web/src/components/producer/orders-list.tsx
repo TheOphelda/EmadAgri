@@ -22,7 +22,10 @@ export function ProducerOrdersList() {
     .trim();
   const filtered = own.filter(
     (order) =>
-      (filter === "all" || order.status === filter) &&
+      (filter === "all" ||
+        (filter === "receipt_pending"
+          ? ["awaiting_receipt", "in_delivery"].includes(order.status)
+          : order.status === filter)) &&
       `${order.reference} ${order.product.product} ${order.lotId}`
         .normalize("NFD")
         .replace(/\p{Diacritic}/gu, "")
@@ -67,6 +70,8 @@ export function ProducerOrdersList() {
               ["confirmed", "À préparer"],
               ["preparing", "En préparation"],
               ["ready", "Prêtes"],
+              ["receipt_pending", "Réception attendue"],
+              ["delivered", "Réceptionnées"],
               ["cancelled", "Annulées"],
             ].map(([value, label]) => (
               <button
@@ -80,7 +85,11 @@ export function ProducerOrdersList() {
                 <span>
                   {value === "all"
                     ? own.length
-                    : own.filter((order) => order.status === value).length}
+                    : own.filter((order) =>
+                        value === "receipt_pending"
+                          ? ["awaiting_receipt", "in_delivery"].includes(order.status)
+                          : order.status === value,
+                      ).length}
                 </span>
               </button>
             ))}
@@ -97,7 +106,7 @@ export function ProducerOrdersList() {
               >
                 <div className="producer-order-row-top">
                   <span>{order.reference}</span>
-                  <OrderStatus status={order.status} producer />
+                  <OrderStatus status={order.status} producer mode={order.mode} />
                 </div>
                 <div className="producer-order-row-main">
                   <div className="buyer-product-thumb">

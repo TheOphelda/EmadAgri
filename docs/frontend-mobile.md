@@ -89,7 +89,7 @@ Recette de ce premier incrément : build de production, contrôle TypeScript et 
 
 Le [parcours acheteur](parcours-acheteur.md) permet de préparer une commande directe par lot, de réserver dans la simulation, de consulter la commande et de l’annuler. Les quantités réservées sont partagées avec le catalogue et les vues agent et producteur.
 
-Les [commandes reçues côté producteur](commandes-producteur.md) ajoutent la confirmation, la préparation et le statut Prête, avec refus avant acceptation et historique partagé. Ces étapes conservent le stock déjà réservé jusqu’à une future remise ou annulation autorisée.
+Les [commandes reçues côté producteur](commandes-producteur.md) ajoutent la confirmation, la préparation et le statut Prête, avec refus avant acceptation et historique partagé. Le [retrait et la livraison](retrait-livraison.md) prolongent ce suivi : accord sur les frais de transport, sortie de stock unique à la remise ou au départ, puis réception acheteur distincte du règlement.
 
 Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent et les commandes, synchronisation, règlements, commissions, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 

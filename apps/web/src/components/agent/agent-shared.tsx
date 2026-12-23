@@ -91,7 +91,18 @@ export function StockTimeline({ events }: { events: StockEvent[] }) {
               </p>
             )}
             {event.proof && <p className="small-muted">Référence : {event.proof}</p>}
-            <p className="timeline-author">{event.authorName} · agent de démonstration</p>
+            <p className="timeline-author">
+              {event.authorName} ·{" "}
+              {event.authorRole === "producer"
+                ? "producteur de démonstration"
+                : "agent de démonstration"}
+            </p>
+            {event.reservedAfterKg !== undefined && (
+              <p className="small-muted">
+                Réservé : {number(event.reservedKg)} kg avant · {number(event.reservedAfterKg)} kg
+                après
+              </p>
+            )}
             <time dateTime={event.createdAt}>
               {new Intl.DateTimeFormat("fr-SN", {
                 dateStyle: "medium",
