@@ -21,6 +21,18 @@ export const activityLabels: Record<OrderStage, string> = {
   cancelled: "Réservation annulée, quantité libérée",
 };
 export const orderVersion = (order: DemoOrder) => order.version ?? 1;
+const activityTitles: Record<NonNullable<OrderActivity["kind"]>, string> = {
+  delivery_proposed: "Livraison proposée",
+  delivery_accepted: "Organisation et frais acceptés",
+  delivery_change_requested: "Modification de livraison demandée",
+  payment_declared: "Versement déclaré par l’acheteur",
+  payment_recorded: "Encaissement saisi par le producteur",
+  payment_confirmed: "Encaissement confirmé en démo",
+  payment_rejected: "Déclaration de paiement refusée",
+};
+export function activityTitle(event: OrderActivity) {
+  return event.kind ? activityTitles[event.kind] : undefined;
+}
 export function orderActivities(order: DemoOrder): OrderActivity[] {
   if (order.activities?.length) return order.activities;
   const events: OrderActivity[] = [

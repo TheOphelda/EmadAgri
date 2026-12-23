@@ -51,7 +51,7 @@ Les quantités acceptent au plus trois décimales, avec point ou virgule, et son
 
 Le prix, la quantité et le montant des produits sont figés dans la commande de démonstration. Un changement ultérieur du catalogue ne recalcule pas une commande déjà créée. Le récapitulatif ne masque pas un changement de prix : une version ou un prix différent bloque la confirmation.
 
-Aucune commission, taxe supplémentaire, remise ou frais de transport n’est inventé. Le libellé « Montant des produits » évite de présenter un total logistique définitif lorsque le transport n’est pas connu. Aucun paiement ni règlement n’est simulé.
+Aucune commission, taxe supplémentaire, remise ou frais de transport n’est inventé. Le libellé « Montant des produits » évite de présenter un total logistique définitif lorsque le transport n’est pas connu. Le [suivi manuel des règlements](paiements-reglements.md) permet ensuite de déclarer les versements et de suivre leur constat dans la démonstration, sans paiement réel.
 
 ## Retrait et livraison
 

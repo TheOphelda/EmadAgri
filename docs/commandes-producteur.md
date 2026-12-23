@@ -19,6 +19,8 @@ La fiche présente le produit, la quantité et le montant avant l’action de tr
 
 Le suivi de préparation se poursuit par le [retrait et la livraison](retrait-livraison.md), avec remise ou départ puis confirmation de réception distincte. Aucune vente n’est clôturée financièrement.
 
+Le [suivi des paiements et règlements](paiements-reglements.md) affiche les versements déclarés, leur constat ou refus et les soldes, séparément des étapes logistiques. La validation par le producteur dans la démonstration reste une proposition d’interaction à confirmer dans les habilitations métier.
+
 ## États et actions
 
 | État stocké        | Vue producteur     | Action disponible                                |

@@ -1,7 +1,6 @@
 import type { DemoOrder } from "@/lib/buyer/types";
-import { activityLabels, orderActivities } from "@/lib/orders/workflow";
+import { activityLabels, activityTitle, orderActivities } from "@/lib/orders/workflow";
 import { orderDate } from "@/components/buyer/order-common";
-import { activityTitle } from "@/lib/orders/fulfillment";
 
 export function OrderTimeline({ order }: { order: DemoOrder }) {
   return (

@@ -18,7 +18,7 @@ La remise au retrait ou le départ en livraison représente le moment où les pr
 
 La confirmation de réception ne crée aucune nouvelle sortie. Les calculs utilisent des grammes entiers, sans stock négatif. Les contrôles portent sur le lot vérifié, sa propriété, la cohérence du réservé et la version de commande. Les actions possèdent une clé d’idempotence ; une validation périmée exige de relire l’état courant. Si l’écriture du journal échoue, toute la transaction est annulée.
 
-Réception et règlement sont distincts. Accepter les frais ou confirmer la réception n’enregistre aucun paiement. Il n’existe pas encore d’état « terminée » après rapprochement financier.
+Réception et règlement sont distincts. Accepter les frais ou confirmer la réception n’enregistre aucun paiement. Le [suivi des paiements et règlements](paiements-reglements.md) conserve séparément les versements déclarés et constatés. Des règlements actifs de transport protègent le tarif contre une modification sans régularisation. Il n’existe pas encore d’état « terminée » après rapprochement financier.
 
 ## Limites et raccordement Backend
 

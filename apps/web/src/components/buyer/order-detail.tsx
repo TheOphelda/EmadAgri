@@ -12,6 +12,8 @@ import { orderDate, OrderProduct, OrderStatus } from "./order-common";
 import { OrderTimeline } from "@/components/orders/order-timeline";
 import { FulfillmentPanel } from "@/components/orders/fulfillment-panel";
 import { hasFulfillment } from "@/lib/orders/fulfillment";
+import { PaymentPanel } from "@/components/orders/payment-panel";
+import { canTrackPayments, paymentSummary } from "@/lib/orders/payments";
 
 export function OrderDetail({ id }: { id: string }) {
   const { orders, loaded, error: storageError, refresh } = useDemoStock();
@@ -91,6 +93,14 @@ export function OrderDetail({ id }: { id: string }) {
           {hasFulfillment(order) && (
             <FulfillmentPanel key={order.id} order={order} role="buyer" refresh={refresh} />
           )}
+          {canTrackPayments(order) && (
+            <PaymentPanel
+              key={`payments-${order.id}`}
+              order={order}
+              role="buyer"
+              refresh={refresh}
+            />
+          )}
           {!order.stockOutAt && (
             <section className="buyer-order-section">
               <h2>
@@ -119,7 +129,7 @@ export function OrderDetail({ id }: { id: string }) {
                     confirmed:
                       "Le producteur de démonstration a accepté la commande. La quantité reste réservée.",
                     preparing:
-                      "Le producteur prépare les produits dans la démonstration. Le stock reste réservé ; aucun paiement n’est enregistré.",
+                      "Le producteur prépare les produits dans la démonstration. Le stock reste réservé ; les règlements sont suivis séparément.",
                     ready:
                       "Les produits sont préparés. Le retrait ou le départ doit encore être enregistré.",
                     awaiting_receipt:
@@ -127,7 +137,7 @@ export function OrderDetail({ id }: { id: string }) {
                     in_delivery:
                       "Le départ est enregistré dans la démonstration. La confirmation de réception est attendue.",
                     delivered:
-                      "Votre réception est confirmée. Aucun paiement ni rapprochement de règlement n’est enregistré.",
+                      "Votre réception est confirmée. Les versements et leur constat sont suivis séparément.",
                     cancelled:
                       "La quantité réservée par cette commande a été libérée. Les autres réservations du lot sont conservées.",
                   }[order.status]
@@ -196,11 +206,13 @@ export function OrderDetail({ id }: { id: string }) {
             </div>
           </dl>
           <p className="buyer-field-hint">
-            {order.deliveryPlan
-              ? order.deliveryPlan.status === "accepted"
-                ? "Frais de livraison acceptés. Aucun règlement enregistré."
-                : "Frais de livraison soumis à accord. Aucun règlement enregistré."
-              : "Hors transport. Aucun règlement enregistré."}
+            {order.payments?.length
+              ? `Confirmé en démo : ${money(paymentSummary(order).confirmed)}. Consultez le suivi des règlements.`
+              : order.deliveryPlan
+                ? order.deliveryPlan.status === "accepted"
+                  ? "Frais de livraison acceptés. Aucun règlement enregistré."
+                  : "Frais de livraison soumis à accord. Aucun règlement enregistré."
+                : "Hors transport. Aucun règlement enregistré."}
           </p>
           <Link href="/catalogue" className="buyer-return-market">
             Revenir au marché

@@ -2,6 +2,7 @@ import { demoStockDatabase, notifyStockChange } from "@/lib/agent/stock";
 import { demoBuyerId, type DemoOrder, type OrderActivity } from "@/lib/buyer/types";
 import { demoProducer, isProducerOrder } from "@/lib/producer/orders";
 import { orderActivities, orderVersion } from "./workflow";
+import { transportHasPayments } from "./payments";
 
 export type FulfillmentAction =
   "propose" | "approve" | "request_change" | "handover" | "dispatch" | "receive";
@@ -31,15 +32,6 @@ export const actionTitles: Record<FulfillmentAction, string> = {
   dispatch: "Enregistrer le départ en livraison",
   receive: "Confirmer la réception",
 };
-export function activityTitle(event: OrderActivity) {
-  return event.kind === "delivery_proposed"
-    ? "Livraison proposée"
-    : event.kind === "delivery_accepted"
-      ? "Organisation et frais acceptés"
-      : event.kind === "delivery_change_requested"
-        ? "Modification de livraison demandée"
-        : undefined;
-}
 export function transportDate(value: string) {
   return new Intl.DateTimeFormat("fr-SN", {
     dateStyle: "medium",
@@ -87,6 +79,10 @@ export async function updateFulfillment(command: FulfillmentCommand) {
     )
       throw new FulfillmentError("Cette commande prévoit un retrait, pas une livraison.");
     if (command.action === "propose") {
+      if (transportHasPayments(order))
+        throw new FulfillmentError(
+          "Des règlements de transport existent. Le tarif nécessite une régularisation avant modification.",
+        );
       if (!["producer", "partner"].includes(command.organizer ?? ""))
         throw new FulfillmentError("Choisissez qui organise le transport.");
       const carrierName =
@@ -123,6 +119,10 @@ export async function updateFulfillment(command: FulfillmentCommand) {
       kind = "delivery_accepted";
       note = `Transport accepté : ${order.deliveryPlan.costXof} FCFA${note ? ` · ${note}` : ""}`;
     } else if (command.action === "request_change") {
+      if (transportHasPayments(order))
+        throw new FulfillmentError(
+          "Des règlements de transport existent. La modification nécessite une régularisation avec EMAD AGRI.",
+        );
       if (!order.deliveryPlan || !["pending", "accepted"].includes(order.deliveryPlan.status))
         throw new FulfillmentError("Aucune proposition ne peut être modifiée à cette étape.");
       if (note.length < 5)

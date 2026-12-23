@@ -41,7 +41,14 @@ export type OrderActivity = {
   actorName: string;
   role: "buyer" | "producer";
   note: string;
-  kind?: "delivery_proposed" | "delivery_accepted" | "delivery_change_requested";
+  kind?:
+    | "delivery_proposed"
+    | "delivery_accepted"
+    | "delivery_change_requested"
+    | "payment_declared"
+    | "payment_confirmed"
+    | "payment_rejected"
+    | "payment_recorded";
 };
 export type DemoOrder = {
   id: string;
@@ -68,6 +75,24 @@ export type DemoOrder = {
   stockOutAt?: string;
   stockOutEventId?: string;
   receivedAt?: string;
+  payments?: OrderPayment[];
+};
+export type PaymentAllocation = "products" | "transport";
+export type PaymentMethod = "cash" | "wave" | "orange_money" | "transfer" | "other";
+export type OrderPayment = {
+  id: string;
+  amountXof: number;
+  allocation: PaymentAllocation;
+  recipientName: string;
+  method: PaymentMethod;
+  reference: string;
+  paidOn: string;
+  note: string;
+  createdAt: string;
+  declaredBy: "buyer" | "producer";
+  status: "pending" | "confirmed" | "rejected";
+  decidedAt?: string;
+  decisionNote?: string;
 };
 export const demoBuyerId = "BUYER-DEMO-01";
 export const orderReference = (id: string) => `CMD-${id.slice(0, 8).toUpperCase()}`;

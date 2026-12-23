@@ -13,6 +13,7 @@ import { useOnline } from "@/hooks/use-online";
 import { Button } from "@/components/ui/button";
 import { money, number } from "@/lib/utils";
 import { orderDate } from "@/components/buyer/order-common";
+import { transportHasPayments } from "@/lib/orders/payments";
 
 export function FulfillmentPanel({
   order,
@@ -88,7 +89,8 @@ export function FulfillmentPanel({
           request_change: "Demande de modification enregistrée. Le départ reste bloqué.",
           handover: "Remise enregistrée. La sortie de stock a été comptabilisée une seule fois.",
           dispatch: "Départ enregistré. La réception par l’acheteur est attendue.",
-          receive: "Réception confirmée dans la démonstration. Aucun paiement n’a été enregistré.",
+          receive:
+            "Réception confirmée dans la démonstration. Consultez le suivi des règlements séparément.",
         }[action.name],
       });
     } catch (error) {
@@ -414,13 +416,15 @@ export function FulfillmentPanel({
                 <button
                   type="button"
                   className="fulfillment-secondary"
-                  disabled={!online}
+                  disabled={!online || transportHasPayments(order)}
                   onClick={() => prepare("propose")}
                 >
                   Modifier l’organisation
                 </button>
                 <p className="buyer-field-hint">
-                  Toute modification demandera un nouvel accord de l’acheteur.
+                  {transportHasPayments(order)
+                    ? "Des règlements de transport existent. Contactez EMAD AGRI pour toute régularisation."
+                    : "Toute modification demandera un nouvel accord de l’acheteur."}
                 </p>
               </>
             ) : (
@@ -473,7 +477,7 @@ export function FulfillmentPanel({
                   <button
                     type="button"
                     className="fulfillment-secondary"
-                    disabled={!online}
+                    disabled={!online || transportHasPayments(order)}
                     onClick={() => prepare("request_change")}
                   >
                     Demander une modification
@@ -509,7 +513,7 @@ export function FulfillmentPanel({
           )}
           {order.status === "delivered" && (
             <p className="fulfillment-waiting">
-              La réception est confirmée dans la démonstration. Le règlement reste à traiter
+              La réception est confirmée dans la démonstration. Les règlements sont suivis
               séparément.
             </p>
           )}

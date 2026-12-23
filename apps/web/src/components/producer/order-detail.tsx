@@ -11,6 +11,8 @@ import { money, number } from "@/lib/utils";
 import { ProducerOrderActions } from "./order-actions";
 import { FulfillmentPanel } from "@/components/orders/fulfillment-panel";
 import { hasFulfillment } from "@/lib/orders/fulfillment";
+import { PaymentPanel } from "@/components/orders/payment-panel";
+import { canTrackPayments } from "@/lib/orders/payments";
 
 export function ProducerOrderDetail({ id }: { id: string }) {
   const { orders, lots, loaded, error, refresh } = useDemoStock();
@@ -84,6 +86,14 @@ export function ProducerOrderDetail({ id }: { id: string }) {
           <ProducerOrderActions key={order.id} order={order} refresh={refresh} />
         )}
         <div className="producer-order-details-rest">
+          {canTrackPayments(order) && (
+            <PaymentPanel
+              key={`payments-${order.id}`}
+              order={order}
+              role="producer"
+              refresh={refresh}
+            />
+          )}
           <section className="producer-order-section">
             <h2>La demande</h2>
             <dl className="producer-order-facts">
@@ -104,7 +114,9 @@ export function ProducerOrderDetail({ id }: { id: string }) {
                 <dd>{money(order.productsTotalXof)}</dd>
               </div>
             </dl>
-            <p className="producer-small-note">Hors transport. Aucun règlement enregistré.</p>
+            <p className="producer-small-note">
+              Hors transport. Les règlements sont suivis séparément.
+            </p>
           </section>
           {!hasFulfillment(order) && (
             <section className="producer-order-section">

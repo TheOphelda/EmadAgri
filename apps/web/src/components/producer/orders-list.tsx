@@ -7,6 +7,7 @@ import { StockState } from "@/components/stock-state";
 import { Button } from "@/components/ui/button";
 import { ProductVisual } from "@/components/lot-card";
 import { OrderStatus, orderDate } from "@/components/buyer/order-common";
+import { PaymentState } from "@/components/orders/payments-overview";
 import { isProducerOrder } from "@/lib/producer/orders";
 import { money, number } from "@/lib/utils";
 
@@ -37,6 +38,9 @@ export function ProducerOrdersList() {
       <div className="producer-orders-heading">
         <h1>Commandes reçues</h1>
         <p>Confirmez vos commandes et suivez leur préparation.</p>
+        <Link className="payments-access-link" href="/producteur/commandes/paiements">
+          Voir les règlements
+        </Link>
       </div>
       {!loaded || error ? (
         <StockState error={error} retry={refresh} />
@@ -108,6 +112,7 @@ export function ProducerOrdersList() {
                   <span>{order.reference}</span>
                   <OrderStatus status={order.status} producer mode={order.mode} />
                 </div>
+                <PaymentState order={order} />
                 <div className="producer-order-row-main">
                   <div className="buyer-product-thumb">
                     <ProductVisual lot={order.product} />

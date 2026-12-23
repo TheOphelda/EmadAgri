@@ -8,6 +8,7 @@ import { ProductVisual } from "@/components/lot-card";
 import { demoBuyerId } from "@/lib/buyer/types";
 import { money, number } from "@/lib/utils";
 import { orderDate, OrderStatus } from "./order-common";
+import { PaymentState } from "@/components/orders/payments-overview";
 
 export function OrdersList() {
   const { orders, loaded, error, refresh } = useDemoStock();
@@ -25,6 +26,9 @@ export function OrdersList() {
       <div className="buyer-heading">
         <h1>Mes commandes</h1>
         <p>Retrouvez vos réservations et leurs détails.</p>
+        <Link className="payments-access-link" href="/commandes/paiements">
+          Voir les paiements
+        </Link>
       </div>
       <div className="buyer-tabs" aria-label="Filtrer les commandes">
         {[
@@ -68,6 +72,7 @@ export function OrdersList() {
                 <span>{order.reference}</span>
                 <OrderStatus status={order.status} mode={order.mode} />
               </div>
+              <PaymentState order={order} />
               <div className="buyer-order-content">
                 <div className="buyer-product-thumb">
                   <ProductVisual lot={order.product} />

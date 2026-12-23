@@ -91,7 +91,9 @@ Le [parcours acheteur](parcours-acheteur.md) permet de préparer une commande di
 
 Les [commandes reçues côté producteur](commandes-producteur.md) ajoutent la confirmation, la préparation et le statut Prête, avec refus avant acceptation et historique partagé. Le [retrait et la livraison](retrait-livraison.md) prolongent ce suivi : accord sur les frais de transport, sortie de stock unique à la remise ou au départ, puis réception acheteur distincte du règlement.
 
-Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent et les commandes, synchronisation, règlements, commissions, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
+Le [suivi des paiements et règlements](paiements-reglements.md) ajoute la déclaration de versements, leur constat ou refus motivé, les acomptes et le solde, avec des vues dédiées dans les deux espaces. Les règlements restent des données de démonstration indépendantes du stock et de la réception.
+
+Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent, les commandes et les règlements, synchronisation, commissions, rapprochement financier habilité, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 
 ## Provenance des ressources
 
