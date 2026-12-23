@@ -36,7 +36,7 @@ Les tests utilisent le build de production sur le port 3100. Un navigateur Chrom
 - Marché, recherche, filtres produit/région et fiche de lot vérifié.
 - Mes lots : stocks fictifs, brouillons locaux, reprise et suppression confirmée.
 - Déclaration : quantité en kg ou tonnes, prix en FCFA, région, localité et précisions.
-- Profil de démonstration, notifications d’exemple et écran hors connexion.
+- Profil de démonstration, centres de notifications internes et écran hors connexion.
 - Connexion (`/connexion`), inscription en deux étapes (`/inscription`) et récupération d’accès (`/mot-de-passe-oublie`), accessibles depuis le profil.
 - Espace agent (`/agent`) : contrôles terrain, corrections et pertes de stock, avec récapitulatif, historique et données partagées avec le catalogue de démonstration.
 
@@ -63,6 +63,8 @@ Voir [les règles et limites de la simulation agent](docs/espace-agent.md). Ses 
 L’accueil producteur regroupe les ventes réceptionnées, les encaissements, les stocks et les soldes, avec filtres de période et accès aux commandes à traiter. Voir [les définitions du tableau de bord](docs/tableau-de-bord-producteur.md).
 
 L’accueil acheteur `/acheteur` suit les commandes, réservations et paiements avec accès aux prochaines étapes. Voir [les règles du tableau de bord acheteur](docs/tableau-de-bord-acheteur.md).
+
+Les centres `/notifications` et `/acheteur/notifications` suivent les événements des commandes et paiements, avec compteur non lu, filtres, lecture persistante et accès aux fiches. Voir [les règles des notifications](docs/notifications.md). Aucun message externe n’est envoyé.
 
 Le planning technique répartit les tâches Frontend et Backend sur quatre semaines, avec les contrats API et les livrables hebdomadaires.
 

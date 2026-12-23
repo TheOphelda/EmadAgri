@@ -9,6 +9,7 @@ import "./fulfillment.css";
 import "./payments.css";
 import "./dashboard.css";
 import "./buyer-dashboard.css";
+import "./notifications.css";
 import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {

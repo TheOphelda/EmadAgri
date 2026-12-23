@@ -1,11 +1,10 @@
 // Cache limité aux écrans publics de démonstration. Ne jamais y ajouter d’API ou de page authentifiée.
-const CACHE = "emad-agri-demo-shell-v2";
+const CACHE = "emad-agri-demo-shell-v3";
 const DEMO_PAGES = new Set([
   "/catalogue",
   "/mes-lots",
   "/lots/nouveau",
   "/profil",
-  "/notifications",
   "/hors-connexion",
 ]);
 self.addEventListener("install", (event) => {

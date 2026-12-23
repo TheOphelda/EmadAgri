@@ -1,13 +1,32 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import {
+  createContext,
+  createElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { initialAgentLots, readDemoStock, type StockEvent } from "@/lib/agent/stock";
 import type { DemoOrder } from "@/lib/buyer/types";
+import type { NotificationRead } from "@/lib/notifications/types";
 
+const DemoStockContext = createContext<ReturnType<typeof useDemoStockState> | null>(null);
+export function DemoStockProvider({ children }: { children: ReactNode }) {
+  return createElement(DemoStockContext.Provider, { value: useDemoStockState() }, children);
+}
 export function useDemoStock() {
+  const value = useContext(DemoStockContext);
+  if (!value) throw new Error("Les données de démonstration nécessitent leur espace de lecture.");
+  return value;
+}
+function useDemoStockState() {
   const [data, setData] = useState({
     lots: initialAgentLots,
     events: [] as StockEvent[],
     orders: [] as DemoOrder[],
+    notificationReads: [] as NotificationRead[],
   });
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");

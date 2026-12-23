@@ -42,15 +42,15 @@ L’[espace agent](espace-agent.md) ajoute une simulation persistante de vérifi
 
 Les écrans de connexion, d’inscription et de récupération sont également disponibles ; voir [le document des écrans d’accès](ecrans-acces.md). Leurs formulaires sont exclus du cache de navigation PWA et ne stockent pas les identifiants.
 
-| Parcours                | Comportement                                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Accueil                 | Profil producteur fictif, accès rapides, activité et aperçu des lots                                                |
-| Marché                  | Seulement les fixtures vérifiées avec disponibilité positive ; recherche insensible aux accents et filtres combinés |
-| Fiche                   | Stock vérifié, quantités réservées et disponibilité nette distincts                                                 |
-| Déclaration             | Contrôles de saisie, conversion explicite tonnes/kg, sauvegarde locale volontaire                                   |
-| Brouillons              | Conservation après rechargement, édition, erreur de stockage explicite, suppression confirmée                       |
-| Profil et notifications | Contenus de démonstration identifiés ; aucune authentification simulée                                              |
-| PWA                     | Manifeste, icônes, service worker de production et écran de repli hors connexion                                    |
+| Parcours                | Comportement                                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Accueil                 | Profil producteur fictif, accès rapides, activité et aperçu des lots                                                                 |
+| Marché                  | Seulement les fixtures vérifiées avec disponibilité positive ; recherche insensible aux accents et filtres combinés                  |
+| Fiche                   | Stock vérifié, quantités réservées et disponibilité nette distincts                                                                  |
+| Déclaration             | Contrôles de saisie, conversion explicite tonnes/kg, sauvegarde locale volontaire                                                    |
+| Brouillons              | Conservation après rechargement, édition, erreur de stockage explicite, suppression confirmée                                        |
+| Profil et notifications | Profil de démonstration ; notifications internes issues des événements, lecture séparée par espace ; aucune authentification simulée |
+| PWA                     | Manifeste, icônes, service worker de production et écran de repli hors connexion                                                     |
 
 Exemple : 2 000 kg vérifiés et 500 kg réservés donnent 1 500 kg disponibles. Un lot seulement déclaré n’est pas publié au marché. Le calcul dans l’interface est illustratif ; le serveur sera l’autorité métier et transactionnelle.
 
@@ -96,6 +96,8 @@ Le [suivi des paiements et règlements](paiements-reglements.md) ajoute la décl
 Le [tableau de bord producteur](tableau-de-bord-producteur.md), sur `/`, synthétise les ventes réceptionnées et encaissements par période, les soldes actuels, les tâches et les stocks vérifiés. Ses chiffres proviennent des parcours partagés ; les réservations ne sont pas présentées comme des ventes.
 
 Le [tableau de bord acheteur](tableau-de-bord-acheteur.md), sur `/acheteur`, regroupe commandes en cours, quantités encore réservées, paiements et prochaines étapes. La navigation acheteur comporte quatre entrées et le tableau de bord reste distinct du marché.
+
+Les [centres de notifications](notifications.md) ajoutent le suivi des événements de commandes et paiements, les compteurs et les statuts de lecture. La base passe à la version logique 3, avec conservation des données métier ; les pages et cloches utilisent un fournisseur de données commun dans chaque onglet.
 
 Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent, les commandes et les règlements, synchronisation, commissions, rapprochement financier habilité, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 

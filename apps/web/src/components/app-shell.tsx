@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useOnline } from "@/hooks/use-online";
 import {
-  Bell,
   House,
   LayoutGrid,
   PackageOpen,
@@ -20,6 +19,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AuthShell, authPaths } from "@/components/auth/auth-shell";
+import { NotificationBell } from "@/components/notifications/notification-bell";
+import { DemoStockProvider } from "@/hooks/use-demo-stock";
 
 const navigation = [
   { href: "/", label: "Accueil", icon: House },
@@ -61,151 +62,149 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return <AuthShell online={online}>{children}</AuthShell>;
   }
   return (
-    <div
-      className={cn(
-        "app-layout",
-        buyerMode && "buyer-mode",
-        checkoutMode && "checkout-view",
-        producerOrdersMode && "producer-orders-mode",
-      )}
-    >
-      <a href="#contenu" className="skip-link">
-        Aller au contenu
-      </a>
-      <aside className="desktop-sidebar">
-        <Link
-          href={buyerMode ? "/acheteur" : "/"}
-          aria-label={buyerMode ? "EMAD AGRI, accueil acheteur" : "EMAD AGRI, accueil"}
-          className="sidebar-brand"
-        >
-          <Image src="/brand/logo.png" alt="EMAD AGRI" width={200} height={30} priority />
-        </Link>
-        <p className="sidebar-tagline">Du champ au marché.</p>
-        <p className="nav-caption">
-          {agentMode
-            ? "AGENT · DÉMONSTRATION"
-            : buyerMode
-              ? "ESPACE ACHETEUR"
-              : producerOrdersMode
-                ? "ESPACE PRODUCTEUR"
-                : "MON ESPACE"}
-        </p>
-        <nav aria-label="Navigation principale ordinateur">
-          {currentNavigation.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={isActive(path, href) ? "page" : undefined}
-              className={cn("side-link", isActive(path, href) && "active")}
-            >
-              <Icon size={21} aria-hidden="true" />
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="sidebar-note">
-          <Sprout size={28} />
-          <p>
-            Le meilleur de nos terres,
-            <br />
-            <strong>plus près de vous.</strong>
-          </p>
-          <span>Sénégal</span>
-        </div>
-        <span className="sidebar-footer">EMAD AGRI · Pilote mobile</span>
-      </aside>
-      <div className="app-main">
-        <header className="topbar">
+    <DemoStockProvider>
+      <div
+        className={cn(
+          "app-layout",
+          buyerMode && "buyer-mode",
+          checkoutMode && "checkout-view",
+          producerOrdersMode && "producer-orders-mode",
+        )}
+      >
+        <a href="#contenu" className="skip-link">
+          Aller au contenu
+        </a>
+        <aside className="desktop-sidebar">
           <Link
             href={buyerMode ? "/acheteur" : "/"}
             aria-label={buyerMode ? "EMAD AGRI, accueil acheteur" : "EMAD AGRI, accueil"}
+            className="sidebar-brand"
           >
-            <Image src="/brand/logo.png" alt="EMAD AGRI" width={176} height={26} priority />
+            <Image src="/brand/logo.png" alt="EMAD AGRI" width={200} height={30} priority />
           </Link>
-          <div className="header-actions">
-            <span className="country-label">Sénégal</span>
-            {buyerMode || producerOrdersMode ? (
-              <Link
-                href={producerOrdersMode ? "/producteur/commandes" : "/commandes"}
-                className="icon-button"
-                aria-label={producerOrdersMode ? "Voir les commandes reçues" : "Voir mes commandes"}
-              >
-                <ShoppingBag size={22} />
-              </Link>
-            ) : (
-              <Link
-                href="/notifications"
-                className="icon-button notification-link"
-                aria-label="Voir les notifications"
-              >
-                <Bell size={22} />
-                <span className="notification-dot" />
-              </Link>
-            )}
-          </div>
-        </header>
-        <div className="demo-strip">
-          <span className="demo-label">DÉMO</span> Données fictives · aucune transaction réelle
-        </div>
-        {!online && (
-          <div role="status" className="network-banner">
-            <WifiOff size={18} />
+          <p className="sidebar-tagline">Du champ au marché.</p>
+          <p className="nav-caption">
             {agentMode
-              ? "Hors connexion. Les simulations restent sur cet appareil et ne sont pas envoyées."
+              ? "AGENT · DÉMONSTRATION"
               : buyerMode
-                ? "Hors connexion. Reconnectez-vous pour réserver ou annuler."
+                ? "ESPACE ACHETEUR"
                 : producerOrdersMode
-                  ? "Hors connexion. Reconnectez-vous pour modifier une commande."
-                  : "Hors connexion. Vos brouillons restent sur cet appareil."}
-          </div>
-        )}
-        {workerError && (
-          <p role="status" className="network-banner">
-            L’accès hors connexion n’a pas pu être préparé.
+                  ? "ESPACE PRODUCTEUR"
+                  : "MON ESPACE"}
           </p>
-        )}
-        <main id="contenu" tabIndex={-1}>
-          {children}
-        </main>
-        <footer className="page-footer">
-          {buyerMode ? (
-            "EMAD AGRI · Sénégal"
-          ) : (
-            <>
-              Du champ au marché. <span>Fait pour nos territoires.</span>
-            </>
-          )}
-        </footer>
-      </div>
-      {!checkoutMode && (
-        <nav
-          className={cn(
-            "bottom-nav",
-            agentMode && "agent-bottom-nav",
-            buyerMode && "buyer-bottom-nav",
-          )}
-          aria-label="Navigation principale mobile"
-        >
-          {currentNavigation.map(({ href, label, icon: Icon }) => (
+          <nav aria-label="Navigation principale ordinateur">
+            {currentNavigation.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive(path, href) ? "page" : undefined}
+                className={cn("side-link", isActive(path, href) && "active")}
+              >
+                <Icon size={21} aria-hidden="true" />
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="sidebar-note">
+            <Sprout size={28} />
+            <p>
+              Le meilleur de nos terres,
+              <br />
+              <strong>plus près de vous.</strong>
+            </p>
+            <span>Sénégal</span>
+          </div>
+          <span className="sidebar-footer">EMAD AGRI · Pilote mobile</span>
+        </aside>
+        <div className="app-main">
+          <header className="topbar">
             <Link
-              key={href}
-              href={href}
-              aria-current={isActive(path, href) ? "page" : undefined}
-              className={cn(
-                "bottom-link",
-                isActive(path, href) && "active",
-                href === "/lots/nouveau" && "create-link",
-              )}
+              href={buyerMode ? "/acheteur" : "/"}
+              aria-label={buyerMode ? "EMAD AGRI, accueil acheteur" : "EMAD AGRI, accueil"}
             >
-              <span className="nav-icon">
-                <Icon size={23} aria-hidden="true" />
-              </span>
-              <span>{href === "/producteur/commandes" ? "Reçues" : label}</span>
+              <Image src="/brand/logo.png" alt="EMAD AGRI" width={176} height={26} priority />
             </Link>
-          ))}
-        </nav>
-      )}
-    </div>
+            <div className="header-actions">
+              <span className="country-label">Sénégal</span>
+              {buyerMode || producerOrdersMode ? (
+                <Link
+                  href={producerOrdersMode ? "/producteur/commandes" : "/commandes"}
+                  className="icon-button"
+                  aria-label={
+                    producerOrdersMode ? "Voir les commandes reçues" : "Voir mes commandes"
+                  }
+                >
+                  <ShoppingBag size={22} />
+                </Link>
+              ) : null}
+              {!agentMode && !checkoutMode && (
+                <NotificationBell role={buyerMode ? "buyer" : "producer"} />
+              )}
+            </div>
+          </header>
+          <div className="demo-strip">
+            <span className="demo-label">DÉMO</span> Données fictives · aucune transaction réelle
+          </div>
+          {!online && (
+            <div role="status" className="network-banner">
+              <WifiOff size={18} />
+              {agentMode
+                ? "Hors connexion. Les simulations restent sur cet appareil et ne sont pas envoyées."
+                : buyerMode
+                  ? "Hors connexion. Reconnectez-vous pour réserver ou annuler."
+                  : producerOrdersMode
+                    ? "Hors connexion. Reconnectez-vous pour modifier une commande."
+                    : "Hors connexion. Vos brouillons restent sur cet appareil."}
+            </div>
+          )}
+          {workerError && (
+            <p role="status" className="network-banner">
+              L’accès hors connexion n’a pas pu être préparé.
+            </p>
+          )}
+          <main id="contenu" tabIndex={-1}>
+            {children}
+          </main>
+          <footer className="page-footer">
+            {buyerMode ? (
+              "EMAD AGRI · Sénégal"
+            ) : (
+              <>
+                Du champ au marché. <span>Fait pour nos territoires.</span>
+              </>
+            )}
+          </footer>
+        </div>
+        {!checkoutMode && (
+          <nav
+            className={cn(
+              "bottom-nav",
+              agentMode && "agent-bottom-nav",
+              buyerMode && "buyer-bottom-nav",
+            )}
+            aria-label="Navigation principale mobile"
+          >
+            {currentNavigation.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive(path, href) ? "page" : undefined}
+                className={cn(
+                  "bottom-link",
+                  isActive(path, href) && "active",
+                  href === "/lots/nouveau" && "create-link",
+                )}
+              >
+                <span className="nav-icon">
+                  <Icon size={23} aria-hidden="true" />
+                </span>
+                <span>{href === "/producteur/commandes" ? "Reçues" : label}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
+      </div>
+    </DemoStockProvider>
   );
 }
 function isActive(path: string, href: string) {

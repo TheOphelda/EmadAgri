@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import { demoLots, type Lot } from "@/lib/demo/lots";
 import type { DemoOrder } from "@/lib/buyer/types";
+import type { NotificationRead } from "@/lib/notifications/types";
 
 export const demoAgent = {
   id: "AGENT-DEMO-01",
@@ -55,6 +56,7 @@ type StockDatabase = Dexie & {
   lots: EntityTable<AgentLot, "id">;
   events: EntityTable<StockEvent, "id">;
   orders: EntityTable<DemoOrder, "id">;
+  notificationReads: EntityTable<NotificationRead, "id">;
 };
 let database: StockDatabase | undefined;
 export function demoStockDatabase() {
@@ -62,20 +64,29 @@ export function demoStockDatabase() {
     database = new Dexie("emad-agri-stock-demo-v1") as StockDatabase;
     database.version(1).stores({ lots: "id", events: "id, lotId, createdAt" });
     database.version(2).stores({ orders: "id, lotId, buyerId, createdAt, status" });
+    database.version(3).stores({ notificationReads: "id, scope" });
   }
   return database;
 }
 
 export async function readDemoStock() {
   const database = demoStockDatabase();
-  return database.transaction("rw", database.lots, database.events, database.orders, async () => {
-    if ((await database.lots.count()) === 0) await database.lots.bulkAdd(initialAgentLots);
-    return {
-      lots: await database.lots.toArray(),
-      events: await database.events.orderBy("createdAt").reverse().toArray(),
-      orders: await database.orders.orderBy("createdAt").reverse().toArray(),
-    };
-  });
+  return database.transaction(
+    "rw",
+    database.lots,
+    database.events,
+    database.orders,
+    database.notificationReads,
+    async () => {
+      if ((await database.lots.count()) === 0) await database.lots.bulkAdd(initialAgentLots);
+      return {
+        lots: await database.lots.toArray(),
+        events: await database.events.orderBy("createdAt").reverse().toArray(),
+        orders: await database.orders.orderBy("createdAt").reverse().toArray(),
+        notificationReads: await database.notificationReads.toArray(),
+      };
+    },
+  );
 }
 
 export function grams(value: string): number {
@@ -159,12 +170,20 @@ export async function commitDemoStock(command: StockCommand) {
 
 export async function resetDemoStock() {
   const database = demoStockDatabase();
-  await database.transaction("rw", database.lots, database.events, database.orders, async () => {
-    await database.orders.clear();
-    await database.events.clear();
-    await database.lots.clear();
-    await database.lots.bulkAdd(initialAgentLots);
-  });
+  await database.transaction(
+    "rw",
+    database.lots,
+    database.events,
+    database.orders,
+    database.notificationReads,
+    async () => {
+      await database.notificationReads.clear();
+      await database.orders.clear();
+      await database.events.clear();
+      await database.lots.clear();
+      await database.lots.bulkAdd(initialAgentLots);
+    },
+  );
   notifyStockChange();
 }
 
