@@ -60,6 +60,8 @@ Voir [les règles et limites de la simulation agent](docs/espace-agent.md). Ses 
 
 ## Documentation du développement
 
+Le [contrat d’intégration Backend V1](docs/contrat-integration-backend-v1.md) décrit les API attendues, les formats et l’ordre de raccordement. Il est aussi disponible en [document Word](docs/EMAD_AGRI_Contrat_Integration_Backend_V1.docx). Il s’agit d’une proposition à valider ; le front reste inchangé.
+
 Voir [l’audit transversal du Frontend et les corrections d’ergonomie](docs/audit-frontend.md). La suite de tests comprend les parcours métier et les contrôles d’accessibilité, de clavier et de formats mobiles.
 
 L’accueil producteur regroupe les ventes réceptionnées, les encaissements, les stocks et les soldes, avec filtres de période et accès aux commandes à traiter. Voir [les définitions du tableau de bord](docs/tableau-de-bord-producteur.md).
