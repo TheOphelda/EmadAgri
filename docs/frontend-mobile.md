@@ -95,6 +95,8 @@ Le [suivi des paiements et règlements](paiements-reglements.md) ajoute la décl
 
 Le [tableau de bord producteur](tableau-de-bord-producteur.md), sur `/`, synthétise les ventes réceptionnées et encaissements par période, les soldes actuels, les tâches et les stocks vérifiés. Ses chiffres proviennent des parcours partagés ; les réservations ne sont pas présentées comme des ventes.
 
+Le [tableau de bord acheteur](tableau-de-bord-acheteur.md), sur `/acheteur`, regroupe commandes en cours, quantités encore réservées, paiements et prochaines étapes. La navigation acheteur comporte quatre entrées et le tableau de bord reste distinct du marché.
+
 Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent, les commandes et les règlements, synchronisation, commissions, rapprochement financier habilité, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 
 ## Provenance des ressources

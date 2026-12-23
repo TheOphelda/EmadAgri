@@ -16,7 +16,7 @@ Le pilote utilise une commande directe par lot, autorisée par le cahier dévelo
 
 L’interface conserve le logo, la palette et la typographie de la charte. Le parcours privilégie des libellés courts, une quantité en kg, des montants alignés et une seule action principale à chaque étape. Il n’ajoute pas de bannière promotionnelle, de faux avis, de compteur d’urgence ni d’indicateur de livraison fictif.
 
-La navigation acheteur contient Marché, Commandes et Compte. La navigation inférieure est retirée pendant la préparation de commande pour limiter les sorties involontaires ; le retour au produit et la modification du récapitulatif restent disponibles. Le transport est séparé du montant des produits.
+La navigation acheteur contient Accueil, Marché, Commandes et Compte. L’accueil `/acheteur` propose le [tableau de bord de suivi](tableau-de-bord-acheteur.md). La navigation inférieure est retirée pendant la préparation de commande pour limiter les sorties involontaires ; le retour au produit et la modification du récapitulatif restent disponibles. Le transport est séparé du montant des produits.
 
 Les erreurs de saisie sont associées aux champs et la première saisie invalide reçoit le focus. Les boutons de quantité, les radios et la confirmation utilisent des contrôles accessibles au clavier. Les opérations en cours désactivent leur bouton pour limiter les doubles actions.
 

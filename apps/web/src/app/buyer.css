@@ -5,7 +5,10 @@
   margin-top: auto;
 }
 .buyer-bottom-nav {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.buyer-bottom-nav .bottom-link {
+  font-size: 0.75rem;
 }
 .buyer-mode .page-footer {
   color: #73796e;

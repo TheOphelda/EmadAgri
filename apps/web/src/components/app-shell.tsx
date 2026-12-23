@@ -31,7 +31,8 @@ const navigation = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const agentMode = path === "/agent" || path.startsWith("/agent/");
-  const buyerMode = path.startsWith("/catalogue") || path.startsWith("/commandes");
+  const buyerMode =
+    path.startsWith("/acheteur") || path.startsWith("/catalogue") || path.startsWith("/commandes");
   const checkoutMode = path === "/commandes/nouvelle";
   const producerOrdersMode = path.startsWith("/producteur/commandes");
   const currentNavigation = agentMode
@@ -43,6 +44,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ]
     : buyerMode
       ? [
+          { href: "/acheteur", label: "Accueil", icon: House },
           { href: "/catalogue", label: "Marché", icon: LayoutGrid },
           { href: "/commandes", label: "Commandes", icon: ShoppingBag },
           { href: "/connexion", label: "Compte", icon: UserRound },
@@ -72,8 +74,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </a>
       <aside className="desktop-sidebar">
         <Link
-          href={buyerMode ? "/catalogue" : "/"}
-          aria-label={buyerMode ? "EMAD AGRI, marché" : "EMAD AGRI, accueil"}
+          href={buyerMode ? "/acheteur" : "/"}
+          aria-label={buyerMode ? "EMAD AGRI, accueil acheteur" : "EMAD AGRI, accueil"}
           className="sidebar-brand"
         >
           <Image src="/brand/logo.png" alt="EMAD AGRI" width={200} height={30} priority />
@@ -115,8 +117,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="app-main">
         <header className="topbar">
           <Link
-            href={buyerMode ? "/catalogue" : "/"}
-            aria-label={buyerMode ? "EMAD AGRI, marché" : "EMAD AGRI, accueil"}
+            href={buyerMode ? "/acheteur" : "/"}
+            aria-label={buyerMode ? "EMAD AGRI, accueil acheteur" : "EMAD AGRI, accueil"}
           >
             <Image src="/brand/logo.png" alt="EMAD AGRI" width={176} height={26} priority />
           </Link>
