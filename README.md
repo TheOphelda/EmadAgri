@@ -1,5 +1,49 @@
 # EmadAgri
 
+Application mobile web EMAD AGRI, construite avec Next.js, React et TypeScript. Ce premier incrément est un prototype de démonstration : les API métier et l’authentification restent à raccorder.
+
+## Démarrage du frontend
+
+Prérequis : Node.js 22.17 ou supérieur, npm 10 ou supérieur.
+
+```sh
+npm ci
+npm run dev
+```
+
+Ouvrir [http://localhost:3000](http://localhost:3000). Le frontend se trouve dans `apps/web`.
+
+```sh
+npm run typecheck
+npm run lint
+npm run format:check
+npm run build
+npm run start
+```
+
+Pour les tests de parcours, installer Chromium une fois puis lancer Playwright :
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+Les tests utilisent le build de production sur le port 3100. Un navigateur Chrome déjà installé peut être utilisé avec la variable `PLAYWRIGHT_CHANNEL=chrome`.
+
+## Premiers écrans
+
+- Accueil producteur, activité et accès rapides.
+- Marché, recherche, filtres produit/région et fiche de lot vérifié.
+- Mes lots : stocks fictifs, brouillons locaux, reprise et suppression confirmée.
+- Déclaration : quantité en kg ou tonnes, prix en FCFA, région, localité et précisions.
+- Profil de démonstration, notifications d’exemple et écran hors connexion.
+
+Les brouillons sont stockés avec Dexie/IndexedDB dans le navigateur. Ils ne sont ni transmis ni publiés. Les commandes et paiements ne sont pas activés.
+
+La base PWA comprend un manifeste, des icônes et un service worker actif en production. L’installation sur téléphone nécessite HTTPS ; `localhost` permet les essais sur ordinateur. Un écran doit avoir été chargé avant de pouvoir être relu hors connexion. Les disponibilités du prototype sont fictives.
+
+Voir [les choix techniques et les points de raccordement](docs/frontend-mobile.md).
+
 ## Documentation du développement
 
 Le planning technique répartit les tâches Frontend et Backend sur quatre semaines, avec les contrats API et les livrables hebdomadaires.

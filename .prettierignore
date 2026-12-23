@@ -1,0 +1,7 @@
+node_modules
+.next
+test-results
+playwright-report
+package-lock.json
+docs/planning-technique-front-backend-1-mois.md
+next-env.d.ts
