@@ -99,6 +99,8 @@ Le [tableau de bord acheteur](tableau-de-bord-acheteur.md), sur `/acheteur`, reg
 
 Les [centres de notifications](notifications.md) ajoutent le suivi des événements de commandes et paiements, les compteurs et les statuts de lecture. La base passe à la version logique 3, avec conservation des données métier ; les pages et cloches utilisent un fournisseur de données commun dans chaque onglet.
 
+Les [profils et paramètres](profils-parametres.md) ajoutent les informations de contact et préférences locales séparées pour les deux espaces. La base passe à la version logique 4 pour stocker ces profils, sans modifier les données métier ou les lectures de notifications. La gestion des identifiants et sessions réels reste à raccorder au Backend.
+
 Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent, les commandes et les règlements, synchronisation, commissions, rapprochement financier habilité, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 
 ## Provenance des ressources

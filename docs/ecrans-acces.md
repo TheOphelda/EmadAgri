@@ -9,7 +9,7 @@ Les écrans prolongent les mockups mobiles des pages 36 à 41 de la charte EMAD 
 | `/connexion`           | Téléphone, mot de passe, affichage/masquage du mot de passe, lien de récupération et inscription |
 | `/inscription`         | Étape 1 : choix du profil ; étape 2 : informations, mot de passe et confirmation                 |
 | `/mot-de-passe-oublie` | Saisie du téléphone, contrôle local et information sur la récupération non activée               |
-| `/profil`              | Liens vers connexion et création de compte, sans modifier le profil fictif du prototype          |
+| `/profil`              | Profil local modifiable et liens vers les parcours d’accès ; aucun compte serveur modifié        |
 
 L’inscription présente uniquement les profils producteur, acheteur particulier et acheteur professionnel. Le nom de structure est demandé pour ce dernier. Les rôles agent, commercial et administrateur ne sont jamais proposés en inscription publique.
 

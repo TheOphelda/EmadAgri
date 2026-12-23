@@ -11,9 +11,11 @@ import { PaymentState } from "@/components/orders/payments-overview";
 import { producerDashboard, type DashboardPeriod } from "@/lib/producer/dashboard";
 import { availableKg } from "@/lib/demo/lots";
 import { money, number } from "@/lib/utils";
+import { accountFor } from "@/lib/account/profile";
 
 export function ProducerDashboard() {
-  const { lots, orders, loaded, error, refresh } = useDemoStock();
+  const { lots, orders, accounts, loaded, error, refresh } = useDemoStock();
+  const account = accountFor(accounts, "producer");
   const [period, setPeriod] = useState<DashboardPeriod>("all");
   const online = useOnline();
   const data = producerDashboard(lots, orders, period, new Date());
@@ -28,8 +30,18 @@ export function ProducerDashboard() {
       <header className="dashboard-heading">
         <div>
           <p className="eyebrow">TABLEAU DE BORD PRODUCTEUR</p>
-          <h1>Bonjour, Moussa</h1>
-          <p>Vos ventes, stocks et règlements · Mboro, Thiès.</p>
+          <h1>
+            {loaded && !error
+              ? `Bonjour, ${account.displayName.split(/\s+/)[0]}`
+              : "Mon espace producteur"}
+          </h1>
+          <p>
+            Vos ventes, stocks et règlements
+            {loaded && !error && [account.town, account.region].filter(Boolean).length > 0
+              ? ` · ${[account.town, account.region].filter(Boolean).join(", ")}`
+              : ""}
+            .
+          </p>
         </div>
         <Button asChild variant="accent">
           <Link href="/lots/nouveau">

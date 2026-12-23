@@ -36,7 +36,7 @@ Les tests utilisent le build de production sur le port 3100. Un navigateur Chrom
 - Marché, recherche, filtres produit/région et fiche de lot vérifié.
 - Mes lots : stocks fictifs, brouillons locaux, reprise et suppression confirmée.
 - Déclaration : quantité en kg ou tonnes, prix en FCFA, région, localité et précisions.
-- Profil de démonstration, centres de notifications internes et écran hors connexion.
+- Profils et préférences locaux producteur et acheteur, centres de notifications internes et écran hors connexion.
 - Connexion (`/connexion`), inscription en deux étapes (`/inscription`) et récupération d’accès (`/mot-de-passe-oublie`), accessibles depuis le profil.
 - Espace agent (`/agent`) : contrôles terrain, corrections et pertes de stock, avec récapitulatif, historique et données partagées avec le catalogue de démonstration.
 
@@ -65,6 +65,8 @@ L’accueil producteur regroupe les ventes réceptionnées, les encaissements, l
 L’accueil acheteur `/acheteur` suit les commandes, réservations et paiements avec accès aux prochaines étapes. Voir [les règles du tableau de bord acheteur](docs/tableau-de-bord-acheteur.md).
 
 Les centres `/notifications` et `/acheteur/notifications` suivent les événements des commandes et paiements, avec compteur non lu, filtres, lecture persistante et accès aux fiches. Voir [les règles des notifications](docs/notifications.md). Aucun message externe n’est envoyé.
+
+Les profils `/profil` et `/acheteur/profil` permettent de modifier les informations locales et d’accéder aux paramètres de chaque espace. Voir [les règles des profils et paramètres](docs/profils-parametres.md). Les opérations existantes sont conservées ; les comptes authentifiés restent à raccorder.
 
 Le planning technique répartit les tâches Frontend et Backend sur quatre semaines, avec les contrats API et les livrables hebdomadaires.
 

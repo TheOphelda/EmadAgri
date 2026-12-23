@@ -10,10 +10,19 @@ import { orderNotifications } from "@/lib/notifications/feed";
 import { setNotificationRead } from "@/lib/notifications/reads";
 import type { NotificationRole, OrderNotification } from "@/lib/notifications/types";
 import { orderDate } from "@/components/buyer/order-common";
+import { accountFor } from "@/lib/account/profile";
 
 export function NotificationCenter({ role }: { role: NotificationRole }) {
-  const { orders, notificationReads, loaded, error: storageError, refresh } = useDemoStock();
-  const [filter, setFilter] = useState("all");
+  const {
+    orders,
+    notificationReads,
+    accounts,
+    loaded,
+    error: storageError,
+    refresh,
+  } = useDemoStock();
+  const [selectedFilter, setFilter] = useState<string>();
+  const filter = selectedFilter ?? accountFor(accounts, role).notificationView;
   const [limit, setLimit] = useState(20);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

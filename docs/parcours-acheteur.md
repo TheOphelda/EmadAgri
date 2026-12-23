@@ -18,6 +18,8 @@ L’interface conserve le logo, la palette et la typographie de la charte. Le pa
 
 La navigation acheteur contient Accueil, Marché, Commandes et Compte. L’accueil `/acheteur` propose le [tableau de bord de suivi](tableau-de-bord-acheteur.md). La navigation inférieure est retirée pendant la préparation de commande pour limiter les sorties involontaires ; le retour au produit et la modification du récapitulatif restent disponibles. Le transport est séparé du montant des produits.
 
+Compte ouvre désormais le [profil acheteur](profils-parametres.md) sur `/acheteur/profil`, avec ses coordonnées et préférences locales. Les parcours d’accès aux comptes réels restent disponibles depuis cette page.
+
 Les erreurs de saisie sont associées aux champs et la première saisie invalide reçoit le focus. Les boutons de quantité, les radios et la confirmation utilisent des contrôles accessibles au clavier. Les opérations en cours désactivent leur bouton pour limiter les doubles actions.
 
 La quantité et l’action de commande précèdent les informations de stock détaillées dans la fiche produit. Le minimum et le disponible restent visibles auprès du champ ; le stock physique et les réservations déjà engagées se consultent dans un volet de détails, sans encombrer l’action principale.

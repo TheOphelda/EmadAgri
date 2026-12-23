@@ -11,6 +11,7 @@ import {
 import { initialAgentLots, readDemoStock, type StockEvent } from "@/lib/agent/stock";
 import type { DemoOrder } from "@/lib/buyer/types";
 import type { NotificationRead } from "@/lib/notifications/types";
+import type { AccountRecord } from "@/lib/account/types";
 
 const DemoStockContext = createContext<ReturnType<typeof useDemoStockState> | null>(null);
 export function DemoStockProvider({ children }: { children: ReactNode }) {
@@ -27,6 +28,7 @@ function useDemoStockState() {
     events: [] as StockEvent[],
     orders: [] as DemoOrder[],
     notificationReads: [] as NotificationRead[],
+    accounts: [] as AccountRecord[],
   });
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");

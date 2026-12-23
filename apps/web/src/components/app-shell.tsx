@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { AuthShell, authPaths } from "@/components/auth/auth-shell";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { DemoStockProvider } from "@/hooks/use-demo-stock";
+import { AccountPreferences } from "@/components/account/account-preferences";
 
 const navigation = [
   { href: "/", label: "Accueil", icon: House },
@@ -48,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           { href: "/acheteur", label: "Accueil", icon: House },
           { href: "/catalogue", label: "Marché", icon: LayoutGrid },
           { href: "/commandes", label: "Commandes", icon: ShoppingBag },
-          { href: "/connexion", label: "Compte", icon: UserRound },
+          { href: "/acheteur/profil", label: "Compte", icon: UserRound },
         ]
       : navigation;
   const online = useOnline();
@@ -63,6 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
   return (
     <DemoStockProvider>
+      <AccountPreferences role={buyerMode ? "buyer" : "producer"} />
       <div
         className={cn(
           "app-layout",
@@ -208,5 +210,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 function isActive(path: string, href: string) {
+  if (href === "/acheteur") return path === href || path.startsWith("/acheteur/notifications");
   return href === "/" || href === "/agent" ? path === href : path.startsWith(href);
 }

@@ -40,13 +40,13 @@ Un échec d’écriture n’est pas annoncé comme une lecture réussie. Une err
 
 ## Données et compatibilité
 
-La base de démonstration passe à la version logique Dexie 3 et ajoute `notificationReads` avec identifiant, espace et horodatage de lecture. Dexie utilise la version native IndexedDB 30 pour cette version logique ; les installations précédentes en version logique 2 utilisent la version native 20. La migration conserve lots, commandes, mouvements et règlements. La réinitialisation de la simulation efface les statuts de lecture avec les commandes.
+La table `notificationReads`, introduite en version logique Dexie 3 (version native IndexedDB 30), conserve identifiant, espace et horodatage de lecture. Elle reste présente en version logique 4 (native 40), qui ajoute les profils locaux. Les installations précédentes en version logique 2 utilisent la version native 20. La migration conserve lots, commandes, mouvements, règlements et lectures. La réinitialisation métier efface les statuts de lecture avec les commandes et conserve les profils locaux.
 
 La cloche et les pages partagent désormais un même fournisseur de données au sein d’un onglet. Cela évite des lectures indépendantes et garde les compteurs cohérents avec les fiches. Ce fournisseur n’est pas monté sur les formulaires d’accès. Les événements de changement et la reprise de visibilité déclenchent le rafraîchissement existant entre onglets.
 
 Les activités enregistrées avant cet incrément peuvent apparaître comme non lues après la migration, avec leur date historique. Pour une ancienne commande sans activités, seules sa création connue et une annulation datée avec auteur explicite sont représentées. Aucun changement de préparation, réception ou paiement n’est reconstitué à une date inventée. Une date absente ou invalide est indiquée comme non renseignée.
 
-Les deux centres sont exclus du cache HTML de navigation PWA. La version de cache devient `emad-agri-demo-shell-v3` pour retirer l’ancienne page d’exemples lors de l’activation du service worker mis à jour. La base de lecture locale et les ressources statiques ne constituent pas une garantie de livraison de messages.
+Les deux centres sont exclus du cache HTML de navigation PWA. Le cache courant `emad-agri-demo-shell-v4` exclut également les profils ; les anciennes versions sont retirées lors de l’activation du service worker mis à jour. La base de lecture locale et les ressources statiques ne constituent pas une garantie de livraison de messages.
 
 ## Limites et raccordement Backend
 

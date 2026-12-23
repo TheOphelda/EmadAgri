@@ -444,7 +444,7 @@ test("migration version 2 : commandes et stocks conservés, centres exclus du ca
         },
       ),
   );
-  expect(state).toEqual({ version: 30, orderVersion: 4, physical: 2000, reads: 0 });
+  expect(state).toEqual({ version: 40, orderVersion: 4, physical: 2000, reads: 0 });
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
   await expect(page.locator(".notification-item")).toHaveCount(1);

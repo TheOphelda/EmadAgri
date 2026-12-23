@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from "dexie";
 import { demoLots, type Lot } from "@/lib/demo/lots";
 import type { DemoOrder } from "@/lib/buyer/types";
 import type { NotificationRead } from "@/lib/notifications/types";
+import type { AccountRecord } from "@/lib/account/types";
 
 export const demoAgent = {
   id: "AGENT-DEMO-01",
@@ -57,6 +58,7 @@ type StockDatabase = Dexie & {
   events: EntityTable<StockEvent, "id">;
   orders: EntityTable<DemoOrder, "id">;
   notificationReads: EntityTable<NotificationRead, "id">;
+  accounts: EntityTable<AccountRecord, "id">;
 };
 let database: StockDatabase | undefined;
 export function demoStockDatabase() {
@@ -65,6 +67,7 @@ export function demoStockDatabase() {
     database.version(1).stores({ lots: "id", events: "id, lotId, createdAt" });
     database.version(2).stores({ orders: "id, lotId, buyerId, createdAt, status" });
     database.version(3).stores({ notificationReads: "id, scope" });
+    database.version(4).stores({ accounts: "id, role" });
   }
   return database;
 }
@@ -77,6 +80,7 @@ export async function readDemoStock() {
     database.events,
     database.orders,
     database.notificationReads,
+    database.accounts,
     async () => {
       if ((await database.lots.count()) === 0) await database.lots.bulkAdd(initialAgentLots);
       return {
@@ -84,6 +88,7 @@ export async function readDemoStock() {
         events: await database.events.orderBy("createdAt").reverse().toArray(),
         orders: await database.orders.orderBy("createdAt").reverse().toArray(),
         notificationReads: await database.notificationReads.toArray(),
+        accounts: await database.accounts.toArray(),
       };
     },
   );
