@@ -92,6 +92,8 @@ svg {
   flex-shrink: 0;
 }
 .skip-link {
+  opacity: 0;
+  pointer-events: none;
   position: fixed;
   top: -100px;
   left: 12px;
@@ -101,6 +103,8 @@ svg {
   border: 2px solid var(--primary);
 }
 .skip-link:focus {
+  opacity: 1;
+  pointer-events: auto;
   top: 12px;
 }
 .app-main {

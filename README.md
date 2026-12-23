@@ -37,6 +37,9 @@ Les tests utilisent le build de production sur le port 3100. Un navigateur Chrom
 - Mes lots : stocks fictifs, brouillons locaux, reprise et suppression confirmée.
 - Déclaration : quantité en kg ou tonnes, prix en FCFA, région, localité et précisions.
 - Profil de démonstration, notifications d’exemple et écran hors connexion.
+- Connexion (`/connexion`), inscription en deux étapes (`/inscription`) et récupération d’accès (`/mot-de-passe-oublie`), accessibles depuis le profil.
+
+Les écrans d’accès valident la saisie sans envoyer d’identifiants ni créer de compte. Le téléphone sénégalais et le mot de passe constituent une proposition d’interface à confirmer avec le Backend. Voir [le détail des écrans d’accès](docs/ecrans-acces.md).
 
 Les brouillons sont stockés avec Dexie/IndexedDB dans le navigateur. Ils ne sont ni transmis ni publiés. Les commandes et paiements ne sont pas activés.
 

@@ -62,6 +62,8 @@ test("brouillon 2 tonnes : conservation après rechargement, édition hors conne
   await page.getByRole("button", { name: "Enregistrer le brouillon" }).click();
   await expect(page.getByRole("status")).toContainText("Brouillon enregistré sur cet appareil");
   await page.getByRole("link", { name: "Voir mes brouillons" }).click();
+  await expect(page).toHaveURL(/\/mes-lots$/);
+  await expect(page.getByRole("heading", { name: "Mes lots", exact: true })).toBeVisible();
   await page.reload();
   const draft = page.locator(".draft-card");
   await expect(draft).toHaveCount(1);

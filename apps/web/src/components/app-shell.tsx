@@ -15,6 +15,7 @@ import {
   Sprout,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AuthShell, authPaths } from "@/components/auth/auth-shell";
 
 const navigation = [
   { href: "/", label: "Accueil", icon: House },
@@ -45,6 +46,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       navigator.serviceWorker.register("/sw.js").catch(() => setWorkerError(true));
     }
   }, []);
+  if (authPaths.has(path)) {
+    return <AuthShell online={online}>{children}</AuthShell>;
+  }
   return (
     <div className="app-layout">
       <a href="#contenu" className="skip-link">

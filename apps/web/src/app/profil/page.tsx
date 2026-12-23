@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HardDrive, MapPin, Sprout, Smartphone } from "lucide-react";
+import { HardDrive, MapPin, Sprout, Smartphone, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export default function ProfilePage() {
   return (
@@ -25,6 +25,24 @@ export default function ProfilePage() {
           Ce profil est fictif et partagé dans le prototype. L’authentification et la modification
           du profil seront raccordées aux API.
         </p>
+      </section>
+      <section className="info-card">
+        <UserRound size={25} aria-hidden="true" />
+        <div>
+          <h2>Votre compte EMAD AGRI</h2>
+          <p>
+            Découvrez les écrans de connexion et d’inscription. L’accès aux comptes réels sera
+            activé prochainement.
+          </p>
+          <div className="profile-account-actions">
+            <Button asChild>
+              <Link href="/connexion">Se connecter</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/inscription">Créer un compte</Link>
+            </Button>
+          </div>
+        </div>
       </section>
       <section className="info-card">
         <Smartphone size={25} />

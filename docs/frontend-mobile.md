@@ -38,6 +38,8 @@ Le backend n’est pas initialisé dans cet incrément. `apps/api` et les contra
 
 ## Comportements livrés
 
+Les écrans de connexion, d’inscription et de récupération sont également disponibles ; voir [le document des écrans d’accès](ecrans-acces.md). Leurs formulaires sont exclus du cache de navigation PWA et ne stockent pas les identifiants.
+
 | Parcours                | Comportement                                                                                                        |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Accueil                 | Profil producteur fictif, accès rapides, activité et aperçu des lots                                                |
@@ -83,7 +85,7 @@ La validation sur navigateur desktop avec viewport mobile ne remplace pas une re
 
 Recette de ce premier incrément : build de production, contrôle TypeScript et ESLint réussis ; 16 parcours Playwright réussis avec Chrome installé, aux formats 390 × 844 et 1 440 × 1 000, avec contrôles complémentaires de débordement à 320 px. Le formulaire déjà visité a également été rechargé et enregistré sans réseau. Les captures de contrôle sont locales et exclues du suivi Git.
 
-Restent à développer : authentification, profils persistants, photos de lots, API réelles, synchronisation, espace agent, commandes, règlements, commissions, livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
+Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles, synchronisation, espace agent, commandes, règlements, commissions, livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 
 ## Provenance des ressources
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
+import "./auth.css";
 import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {
