@@ -125,7 +125,11 @@ test("écrans d’accès : responsive à 320 px, captures et navigation depuis l
   for (const route of ["/connexion", "/inscription", "/mot-de-passe-oublie"]) {
     await page.goto(route);
     await page.evaluate(() =>
-      Promise.all(Array.from(document.images).map((img) => img.decode().catch(() => undefined))),
+      Promise.all(
+        Array.from(document.images)
+          .filter((img) => img.getBoundingClientRect().width > 0)
+          .map((img) => img.decode().catch(() => undefined)),
+      ),
     );
     await expect(page.locator("main h1")).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`${route.slice(1)}.png`), fullPage: true });

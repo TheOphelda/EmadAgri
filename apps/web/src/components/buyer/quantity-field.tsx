@@ -23,7 +23,10 @@ export function QuantityField({
     const currentG = Number.isFinite(numeric)
       ? Math.round(numeric * 1000)
       : Math.round(lot.minimumKg * 1000);
-    onChange(String((currentG + direction * Math.round(lot.minimumKg * 1000)) / 1000));
+    const minimumG = Math.round(lot.minimumKg * 1000);
+    const availableG = Math.round(availableKg(lot) * 1000);
+    const nextG = Math.min(availableG, Math.max(minimumG, currentG + direction * minimumG));
+    onChange(String(nextG / 1000));
   }
   return (
     <div className="buyer-field buyer-quantity-field">

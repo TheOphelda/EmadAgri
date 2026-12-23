@@ -3,7 +3,8 @@ import type { DemoOrder, OrderPayment } from "../src/lib/buyer/types";
 
 const spaced = (value: number) =>
   new RegExp(`^${String(value).split("").join("[\\s\\u202f\\u00a0]*")}(?:\\s+(?:FCFA|kg))?$`);
-const metric = (page: Page, name: string) => page.locator(`[data-metric=${name}] dd`);
+const metric = (page: Page, name: string) =>
+  page.locator(`[data-metric=${name}] .dashboard-metric-value`);
 const stock = (page: Page, name: string) => page.locator(`[data-stock=${name}] dd`);
 function sample(id: string, overrides: Partial<DemoOrder> = {}): DemoOrder {
   return {

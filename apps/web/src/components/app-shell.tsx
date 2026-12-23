@@ -12,7 +12,6 @@ import {
   Plus,
   UserRound,
   WifiOff,
-  Sprout,
   ClipboardCheck,
   History,
   ShoppingBag,
@@ -37,6 +36,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     path.startsWith("/acheteur") || path.startsWith("/catalogue") || path.startsWith("/commandes");
   const checkoutMode = path === "/commandes/nouvelle";
   const producerOrdersMode = path.startsWith("/producteur/commandes");
+  const accountMode = path.startsWith("/profil") || path.startsWith("/acheteur/profil");
+  const notificationsMode = path === "/notifications" || path === "/acheteur/notifications";
+  const home = agentMode ? "/agent" : buyerMode ? "/acheteur" : "/";
   const currentNavigation = agentMode
     ? [
         { href: "/agent", label: "Terrain", icon: ClipboardCheck },
@@ -78,8 +80,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </a>
         <aside className="desktop-sidebar">
           <Link
-            href={buyerMode ? "/acheteur" : "/"}
-            aria-label={buyerMode ? "EMAD AGRI, accueil acheteur" : "EMAD AGRI, accueil"}
+            href={home}
+            aria-label={
+              agentMode
+                ? "EMAD AGRI, espace agent"
+                : buyerMode
+                  ? "EMAD AGRI, accueil acheteur"
+                  : "EMAD AGRI, accueil"
+            }
             className="sidebar-brand"
           >
             <Image src="/brand/logo.png" alt="EMAD AGRI" width={200} height={30} priority />
@@ -90,9 +98,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ? "AGENT · DÉMONSTRATION"
               : buyerMode
                 ? "ESPACE ACHETEUR"
-                : producerOrdersMode
-                  ? "ESPACE PRODUCTEUR"
-                  : "MON ESPACE"}
+                : "ESPACE PRODUCTEUR"}
           </p>
           <nav aria-label="Navigation principale ordinateur">
             {currentNavigation.map(({ href, label, icon: Icon }) => (
@@ -107,22 +113,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
-          <div className="sidebar-note">
-            <Sprout size={28} />
-            <p>
-              Le meilleur de nos terres,
-              <br />
-              <strong>plus près de vous.</strong>
-            </p>
-            <span>Sénégal</span>
-          </div>
           <span className="sidebar-footer">EMAD AGRI · Pilote mobile</span>
         </aside>
         <div className="app-main">
           <header className="topbar">
             <Link
-              href={buyerMode ? "/acheteur" : "/"}
-              aria-label={buyerMode ? "EMAD AGRI, accueil acheteur" : "EMAD AGRI, accueil"}
+              href={home}
+              aria-label={
+                agentMode
+                  ? "EMAD AGRI, espace agent"
+                  : buyerMode
+                    ? "EMAD AGRI, accueil acheteur"
+                    : "EMAD AGRI, accueil"
+              }
             >
               <Image src="/brand/logo.png" alt="EMAD AGRI" width={176} height={26} priority />
             </Link>
@@ -150,13 +153,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {!online && (
             <div role="status" className="network-banner">
               <WifiOff size={18} />
-              {agentMode
-                ? "Hors connexion. Les simulations restent sur cet appareil et ne sont pas envoyées."
-                : buyerMode
-                  ? "Hors connexion. Reconnectez-vous pour réserver ou annuler."
-                  : producerOrdersMode
-                    ? "Hors connexion. Reconnectez-vous pour modifier une commande."
-                    : "Hors connexion. Vos brouillons restent sur cet appareil."}
+              {accountMode
+                ? "Hors connexion. Les modifications du profil restent sur cet appareil."
+                : notificationsMode
+                  ? "Hors connexion. Les notifications enregistrées restent consultables sur cet appareil."
+                  : agentMode
+                    ? "Hors connexion. Les simulations restent sur cet appareil et ne sont pas envoyées."
+                    : buyerMode
+                      ? "Hors connexion. Reconnectez-vous pour réserver ou annuler."
+                      : producerOrdersMode
+                        ? "Hors connexion. Reconnectez-vous pour modifier une commande."
+                        : "Hors connexion. Vos brouillons restent sur cet appareil."}
             </div>
           )}
           {workerError && (
@@ -167,15 +174,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <main id="contenu" tabIndex={-1}>
             {children}
           </main>
-          <footer className="page-footer">
-            {buyerMode ? (
-              "EMAD AGRI · Sénégal"
-            ) : (
-              <>
-                Du champ au marché. <span>Fait pour nos territoires.</span>
-              </>
-            )}
-          </footer>
+          <footer className="page-footer">EMAD AGRI · Sénégal</footer>
         </div>
         {!checkoutMode && (
           <nav
@@ -200,7 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="nav-icon">
                   <Icon size={23} aria-hidden="true" />
                 </span>
-                <span>{href === "/producteur/commandes" ? "Reçues" : label}</span>
+                <span>{label}</span>
               </Link>
             ))}
           </nav>
@@ -211,5 +210,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 function isActive(path: string, href: string) {
   if (href === "/acheteur") return path === href || path.startsWith("/acheteur/notifications");
+  if (href === "/") return path === href || path === "/notifications";
   return href === "/" || href === "/agent" ? path === href : path.startsWith(href);
 }

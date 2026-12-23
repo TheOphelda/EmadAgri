@@ -88,23 +88,29 @@ export function ProducerDashboard() {
             <dl className="dashboard-sales-metrics">
               <div data-metric="sales">
                 <dt>Ventes réceptionnées</dt>
-                <dd>{money(data.salesGross)}</dd>
-                <p>Montant brut des produits, hors transport.</p>
+                <dd>
+                  <strong className="dashboard-metric-value">{money(data.salesGross)}</strong>
+                  <p>Produits uniquement, hors transport.</p>
+                </dd>
               </div>
               <div data-metric="volume">
                 <dt>Volume réceptionné</dt>
                 <dd>
-                  {number(data.soldKg)} <span>kg</span>
+                  <strong className="dashboard-metric-value">
+                    {number(data.soldKg)} <span>kg</span>
+                  </strong>
+                  <p>
+                    {data.completed.length} commande{data.completed.length > 1 ? "s" : ""}{" "}
+                    réceptionnée{data.completed.length > 1 ? "s" : ""}.
+                  </p>
                 </dd>
-                <p>
-                  {data.completed.length} commande{data.completed.length > 1 ? "s" : ""}{" "}
-                  réceptionnée{data.completed.length > 1 ? "s" : ""}.
-                </p>
               </div>
               <div data-metric="cash">
                 <dt>Encaissements produits</dt>
-                <dd>{money(data.productsCash)}</dd>
-                <p>Constatés en démo sur la période, acomptes inclus.</p>
+                <dd>
+                  <strong className="dashboard-metric-value">{money(data.productsCash)}</strong>
+                  <p>Acomptes inclus.</p>
+                </dd>
               </div>
             </dl>
             {data.undatedRecords > 0 && (
@@ -142,10 +148,16 @@ export function ProducerDashboard() {
                 pas comptées comme des ventes réceptionnées.
               </p>
             )}
-            <p className="dashboard-note">
-              Les ventes sont datées à la réception ; les encaissements à leur constat. Ces deux
-              montants peuvent donc différer.
-            </p>
+            <details className="dashboard-explanation">
+              <summary>Comprendre les montants</summary>
+              <p>
+                Les ventes sont comptées à la réception ; les encaissements à leur constat. Ces
+                montants peuvent différer.
+              </p>
+              <p>
+                La commission reste à définir. Le revenu net producteur n’est pas encore calculé.
+              </p>
+            </details>
           </section>
           <div className="dashboard-columns">
             <section aria-labelledby="dashboard-actions-title" className="dashboard-section">
@@ -223,9 +235,6 @@ export function ProducerDashboard() {
               <p className="dashboard-transport-cash">
                 Transport constaté sur la période : <strong>{money(data.transportCash)}</strong>.
                 Suivi séparé des encaissements produits.
-              </p>
-              <p className="dashboard-note">
-                Commission à paramétrer. Le montant net producteur n’est pas encore calculé.
               </p>
             </section>
           </div>
@@ -310,10 +319,13 @@ export function ProducerDashboard() {
                 de contrôle. Seules les quantités vérifiées sont disponibles à la vente.
               </p>
             )}
-            <p className="dashboard-note">
-              Disponible = stock physique vérifié − réservations. Une sortie de commande n’est
-              déduite qu’une seule fois.
-            </p>
+            <details className="dashboard-explanation">
+              <summary>Comment est calculé le disponible ?</summary>
+              <p>
+                Disponible = stock physique vérifié − réservations. Les quantités remises ou
+                expédiées ne sont déduites qu’une seule fois.
+              </p>
+            </details>
           </section>
           <section aria-labelledby="dashboard-orders-title" className="dashboard-section">
             <div className="dashboard-section-heading">
@@ -341,10 +353,7 @@ export function ProducerDashboard() {
             ) : (
               <div className="dashboard-empty-orders">
                 <h3>Aucune commande reçue</h3>
-                <p>
-                  Les réservations de vos lots apparaîtront ici. Les réservations seules ne comptent
-                  pas comme des ventes.
-                </p>
+                <p>Les nouvelles réservations de vos lots apparaîtront ici.</p>
               </div>
             )}
           </section>
@@ -353,10 +362,6 @@ export function ProducerDashboard() {
       <Link className="dashboard-market-link" href="/catalogue">
         Explorer le marché <ArrowUpRight size={16} aria-hidden="true" />
       </Link>
-      <p className="dashboard-demo-note">
-        Données de démonstration sur cet appareil. Aucun montant ne constitue un relevé bancaire ou
-        un revenu net réel.
-      </p>
     </div>
   );
 }

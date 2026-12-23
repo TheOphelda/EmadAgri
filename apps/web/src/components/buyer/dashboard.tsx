@@ -57,23 +57,31 @@ export function BuyerDashboard() {
           <dl className="dashboard-sales-metrics buyer-dashboard-metrics">
             <div data-buyer-metric="active">
               <dt>Commandes en cours</dt>
-              <dd>{data.active.length}</dd>
-              <p>De la réservation à la réception à confirmer.</p>
+              <dd>
+                <strong className="dashboard-metric-value">{data.active.length}</strong>
+                <p>Jusqu’à la réception confirmée.</p>
+              </dd>
             </div>
             <div data-buyer-metric="reserved">
               <dt>Quantité encore réservée</dt>
               <dd>
-                {number(data.reservedKg)} <span>kg</span>
+                <strong className="dashboard-metric-value">
+                  {number(data.reservedKg)} <span>kg</span>
+                </strong>
+                <p>
+                  {data.reserved.length} commande{data.reserved.length > 1 ? "s" : ""}, avant remise
+                  ou départ.
+                </p>
               </dd>
-              <p>
-                {data.reserved.length} commande{data.reserved.length > 1 ? "s" : ""}, avant remise
-                ou départ.
-              </p>
             </div>
             <div data-buyer-metric="due">
               <dt>Reste à payer connu</dt>
-              <dd>{money(data.productsDue + data.transportDue)}</dd>
-              <p>Commandes acceptées et frais de transport convenus.</p>
+              <dd>
+                <strong className="dashboard-metric-value">
+                  {money(data.productsDue + data.transportDue)}
+                </strong>
+                <p>Produits et transport convenu.</p>
+              </dd>
             </div>
           </dl>
           <div className="dashboard-columns">
@@ -264,10 +272,6 @@ export function BuyerDashboard() {
           </section>
         </>
       )}
-      <p className="dashboard-demo-note">
-        Espace acheteur de démonstration. Les données restent sur cet appareil ; aucun débit ni
-        transfert d’argent réel.
-      </p>
     </div>
   );
 }

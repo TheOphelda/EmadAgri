@@ -24,11 +24,7 @@ export function AgentDashboard() {
             <MapPin size={15} />
             SECTEUR DE DÉMONSTRATION
           </span>
-          <h2>
-            Au plus près
-            <br />
-            des producteurs.
-          </h2>
+          <h2>Contrôles de mon secteur</h2>
           <p>{demoAgent.sector} · région de Thiès</p>
           <Button asChild variant="accent">
             <Link href="/agent/lots">
@@ -37,7 +33,6 @@ export function AgentDashboard() {
             </Link>
           </Button>
         </div>
-        <ShieldArtwork />
       </section>
       {!loaded || error ? (
         <StockState error={error} retry={refresh} />
@@ -95,14 +90,4 @@ export function AgentDashboard() {
 }
 function ClockIcon() {
   return <ClipboardCheck size={23} />;
-}
-function ShieldArtwork() {
-  return (
-    <div className="agent-welcome-art" aria-hidden="true">
-      <ClipboardCheck size={100} strokeWidth={1.3} />
-      <span>
-        <BadgeCheck size={30} />
-      </span>
-    </div>
-  );
 }

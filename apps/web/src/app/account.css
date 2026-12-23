@@ -2,7 +2,7 @@
   max-width: 860px;
 }
 .account-heading {
-  margin: 25px 0 28px;
+  margin: 0 0 28px;
 }
 .account-heading h1 {
   font-size: clamp(1.6rem, 4.5vw, 2rem);

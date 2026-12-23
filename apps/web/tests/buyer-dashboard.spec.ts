@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { DemoOrder, OrderPayment } from "../src/lib/buyer/types";
 
-const metric = (page: Page, name: string) => page.locator(`[data-buyer-metric=${name}] dd`);
+const metric = (page: Page, name: string) =>
+  page.locator(`[data-buyer-metric=${name}] .dashboard-metric-value`);
 const finance = (page: Page, name: string) => page.locator(`[data-buyer-payment=${name}] dd`);
 const amount = (value: number) =>
   new RegExp(`^${String(value).split("").join("[\\s\\u202f\\u00a0]*")} FCFA$`);

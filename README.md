@@ -60,6 +60,8 @@ Voir [les règles et limites de la simulation agent](docs/espace-agent.md). Ses 
 
 ## Documentation du développement
 
+Voir [l’audit transversal du Frontend et les corrections d’ergonomie](docs/audit-frontend.md). La suite de tests comprend les parcours métier et les contrôles d’accessibilité, de clavier et de formats mobiles.
+
 L’accueil producteur regroupe les ventes réceptionnées, les encaissements, les stocks et les soldes, avec filtres de période et accès aux commandes à traiter. Voir [les définitions du tableau de bord](docs/tableau-de-bord-producteur.md).
 
 L’accueil acheteur `/acheteur` suit les commandes, réservations et paiements avec accès aux prochaines étapes. Voir [les règles du tableau de bord acheteur](docs/tableau-de-bord-acheteur.md).

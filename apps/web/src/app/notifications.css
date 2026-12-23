@@ -7,7 +7,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 18px;
-  margin: 25px 0 27px;
+  margin: 0 0 28px;
 }
 .notification-heading h1 {
   font-size: clamp(1.6rem, 4.5vw, 2rem);

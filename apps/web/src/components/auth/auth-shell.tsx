@@ -25,8 +25,7 @@ export function AuthShell({ children, online }: { children: React.ReactNode; onl
               src="/images/producteur.webp"
               alt="Visuel agricole de la charte EMAD AGRI"
               fill
-              priority
-              sizes="(min-width: 900px) 45vw, 100vw"
+              sizes="(min-width: 900px) 45vw, 1px"
             />
           </div>
           <div className="auth-story-shade" />

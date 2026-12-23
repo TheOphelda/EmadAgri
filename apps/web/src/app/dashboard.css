@@ -93,6 +93,10 @@
   font-size: 0.8rem;
 }
 .dashboard-sales-metrics dd {
+  margin: 0;
+}
+.dashboard-metric-value {
+  display: block;
   font-size: 1.5rem;
   font-weight: 700;
   margin: 12px 0;
@@ -100,7 +104,7 @@
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
-.dashboard-sales-metrics dd > span {
+.dashboard-metric-value > span {
   font-size: 1rem;
   font-weight: 500;
 }
@@ -109,6 +113,25 @@
   font-size: 0.75rem;
   line-height: 1.65;
   margin: 0;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+.dashboard-explanation {
+  border-bottom: 1px solid var(--line);
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--subtle);
+}
+.dashboard-explanation summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+}
+.dashboard-explanation p {
+  line-height: 1.7;
+  margin: 0 0 12px;
 }
 .dashboard-note {
   color: var(--subtle);
@@ -165,6 +188,7 @@
 }
 .dashboard-columns {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
@@ -417,6 +441,9 @@
     border-top: 1px solid var(--line);
   }
   .dashboard-sales-metrics dd {
+    display: contents;
+  }
+  .dashboard-metric-value {
     font-size: 1.25rem;
     margin: 0;
     text-align: right;
@@ -437,7 +464,7 @@
     padding: 18px;
     grid-template-columns: 1fr;
   }
-  .dashboard-sales-metrics dd {
+  .dashboard-metric-value {
     text-align: left;
   }
   .dashboard-stock-metrics {

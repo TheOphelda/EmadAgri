@@ -259,25 +259,15 @@ export function LotForm({ draftId }: { draftId?: string }) {
         <p className="form-bottom-note">Vous pourrez reprendre ce brouillon depuis « Mes lots ».</p>
       </form>
       <aside className="form-help">
-        <span className="status-badge pending">
-          <HardDrive size={15} />
-          Brouillon local
-        </span>
-        <h2>
-          Une saisie simple,
-          <br />
-          même sur le terrain.
-        </h2>
-        <p>
-          Enregistrez votre lot sur cet appareil. La déclaration au serveur et la vérification par
-          un agent seront ajoutées avec les API.
-        </p>
-        <ul>
-          <li>1 tonne correspond à 1 000 kg.</li>
-          <li>Un lot déclaré n’est pas encore un stock vérifié.</li>
-          <li>La suppression des données du navigateur efface les brouillons.</li>
-        </ul>
-        <p className="small-muted">Utilisez des données de test dans ce prototype.</p>
+        <details>
+          <summary>À savoir sur les brouillons</summary>
+          <p>Le brouillon reste sur cet appareil. Il n’est pas publié sur le marché.</p>
+          <ul>
+            <li>1 tonne correspond à 1 000 kg.</li>
+            <li>Un stock doit être vérifié avant d’être proposé à la vente.</li>
+            <li>Effacer les données du navigateur supprime les brouillons.</li>
+          </ul>
+        </details>
       </aside>
     </div>
   );

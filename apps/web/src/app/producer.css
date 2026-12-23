@@ -211,7 +211,7 @@
   align-items: center;
   gap: 9px;
   padding: 0 3px;
-  color: #777e71;
+  color: var(--subtle);
   text-align: center;
 }
 .producer-order-progress li:not(:last-child)::after {

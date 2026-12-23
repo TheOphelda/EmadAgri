@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { liveQuery } from "dexie";
 import { BadgeCheck, Clock3, FilePenLine, HardDrive, Trash2 } from "lucide-react";
 import { useDemoStock } from "@/hooks/use-demo-stock";
 import { StockState } from "./stock-state";
@@ -17,23 +18,18 @@ export function MyLots() {
   const [toDelete, setToDelete] = useState<string>();
   const [deleting, setDeleting] = useState(false);
   useEffect(() => {
-    let active = true;
-    listDrafts()
-      .then((items) => {
-        if (active) {
-          setDrafts(items);
-          setLoaded(true);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setLoaded(true);
-          setError("Impossible de lire les brouillons de cet appareil.");
-        }
-      });
-    return () => {
-      active = false;
-    };
+    const subscription = liveQuery(listDrafts).subscribe({
+      next(items) {
+        setDrafts(items);
+        setLoaded(true);
+        setError("");
+      },
+      error() {
+        setLoaded(true);
+        setError("Impossible de lire les brouillons de cet appareil.");
+      },
+    });
+    return () => subscription.unsubscribe();
   }, []);
   async function remove(id: string) {
     setDeleting(true);
@@ -42,6 +38,7 @@ export function MyLots() {
       setDrafts((items) => items.filter((item) => item.id !== id));
       setToDelete(undefined);
       setError("");
+      requestAnimationFrame(() => document.getElementById("drafts-title")?.focus());
     } catch {
       setError("La suppression a échoué. Réessayez.");
     } finally {
@@ -99,7 +96,9 @@ export function MyLots() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">SUR CET APPAREIL</p>
-            <h2 id="drafts-title">Mes brouillons</h2>
+            <h2 id="drafts-title" tabIndex={-1}>
+              Mes brouillons
+            </h2>
           </div>
           <HardDrive size={23} className="text-primary" />
         </div>
@@ -114,7 +113,7 @@ export function MyLots() {
           <div className="empty-state compact">
             <FilePenLine size={32} />
             <h3>Aucun brouillon pour le moment</h3>
-            <p>Votre prochaine récolte commence ici.</p>
+            <p>Enregistrez un lot pour reprendre sa saisie plus tard, même hors connexion.</p>
             <Button asChild variant="outline">
               <Link href="/lots/nouveau">Déclarer mon premier lot</Link>
             </Button>

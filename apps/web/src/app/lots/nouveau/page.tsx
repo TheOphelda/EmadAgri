@@ -16,7 +16,7 @@ export default async function NewLot({
       <div className="page-heading">
         <p className="eyebrow">MON ESPACE PRODUCTEUR</p>
         <h1>{brouillon ? "Reprendre mon brouillon" : "Déclarer un lot"}</h1>
-        <p>Commençons par les informations essentielles.</p>
+        <p>Renseignez le produit, la quantité, le prix et le lieu de stockage.</p>
       </div>
       <LotForm key={brouillon ?? "nouveau"} draftId={brouillon} />
     </div>

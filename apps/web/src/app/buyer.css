@@ -11,7 +11,7 @@
   font-size: 0.75rem;
 }
 .buyer-mode .page-footer {
-  color: #73796e;
+  color: var(--subtle);
 }
 .checkout-view .page-footer {
   padding-bottom: 24px;
@@ -23,7 +23,7 @@
   margin-bottom: 28px;
 }
 .buyer-heading h1 {
-  font-size: clamp(1.75rem, 5vw, 2.2rem);
+  font-size: clamp(1.6rem, 4.5vw, 2rem);
   scroll-margin-top: 24px;
 }
 .buyer-heading h1:focus {
@@ -32,7 +32,7 @@
 .buyer-heading > p {
   margin-top: 10px;
   color: var(--subtle);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   max-width: 480px;
 }
 .buyer-primary {
