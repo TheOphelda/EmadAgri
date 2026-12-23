@@ -2,12 +2,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BadgeCheck, Clock3, FilePenLine, HardDrive, Trash2 } from "lucide-react";
-import { ownLots } from "@/lib/demo/lots";
+import { useDemoStock } from "@/hooks/use-demo-stock";
+import { StockState } from "./stock-state";
 import { deleteDraft, listDrafts, type LotDraft } from "@/lib/drafts";
 import { number } from "@/lib/utils";
 import { Button } from "./ui/button";
 
 export function MyLots() {
+  const stock = useDemoStock();
+  const ownLots = stock.lots.filter((lot) => lot.producer === "Moussa Ndiaye");
   const [drafts, setDrafts] = useState<LotDraft[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
@@ -52,36 +55,45 @@ export function MyLots() {
           <h2 id="registered-lots">Mes lots de démonstration</h2>
           <span className="count-badge">{ownLots.length}</span>
         </div>
-        <div className="own-lots">
-          {ownLots.map((lot) => (
-            <article key={lot.id} className="own-lot">
-              <div className="own-lot-icon">
-                {lot.status === "verified" ? <BadgeCheck size={26} /> : <Clock3 size={26} />}
-              </div>
-              <div className="own-lot-info">
-                <h3>{lot.product}</h3>
-                <p>
-                  {lot.id} · {lot.town}
-                </p>
-                <strong>{number(lot.declaredKg)} kg déclarés</strong>
-              </div>
-              <div className="own-lot-status">
-                <span
-                  className={`status-badge ${lot.status === "verified" ? "verified" : "pending"}`}
-                >
-                  {lot.status === "verified" ? "Vérifié" : "À vérifier"}
-                </span>
-                {lot.status === "verified" ? (
-                  <Link className="text-link" href={`/catalogue/${lot.id}`}>
-                    Voir le lot
-                  </Link>
-                ) : (
-                  <span className="small-muted">Non publié</span>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+        {!stock.loaded || stock.error ? (
+          <StockState error={stock.error} retry={stock.refresh} />
+        ) : (
+          <div className="own-lots">
+            {ownLots.map((lot) => (
+              <article key={lot.id} className="own-lot">
+                <div className="own-lot-icon">
+                  {lot.status === "verified" ? <BadgeCheck size={26} /> : <Clock3 size={26} />}
+                </div>
+                <div className="own-lot-info">
+                  <h3>{lot.product}</h3>
+                  <p>
+                    {lot.id} · {lot.town}
+                  </p>
+                  <strong>{number(lot.declaredKg)} kg déclarés</strong>
+                  {lot.status === "verified" && (
+                    <p>
+                      {number(lot.verifiedKg)} kg vérifiés · {number(lot.reservedKg)} kg réservés
+                    </p>
+                  )}
+                </div>
+                <div className="own-lot-status">
+                  <span
+                    className={`status-badge ${lot.status === "verified" ? "verified" : "pending"}`}
+                  >
+                    {lot.status === "verified" ? "Vérifié" : "À vérifier"}
+                  </span>
+                  {lot.status === "verified" ? (
+                    <Link className="text-link" href={`/catalogue/${lot.id}`}>
+                      Voir le lot
+                    </Link>
+                  ) : (
+                    <span className="small-muted">Non publié</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
       <section aria-labelledby="drafts-title" className="draft-section">
         <div className="section-heading">

@@ -55,6 +55,19 @@ export default function ProfilePage() {
         </div>
       </section>
       <section className="info-card">
+        <UserRound size={25} aria-hidden="true" />
+        <div>
+          <h2>Découvrir le rôle agent</h2>
+          <p>
+            Testez les vérifications terrain et les mouvements de stock dans un espace de
+            démonstration. Aucun droit sur un compte réel n’est accordé.
+          </p>
+          <Button asChild variant="outline">
+            <Link href="/agent">Ouvrir l’espace agent de démonstration</Link>
+          </Button>
+        </div>
+      </section>
+      <section className="info-card">
         <HardDrive size={25} />
         <div>
           <h2>Mes données sur cet appareil</h2>

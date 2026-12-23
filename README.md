@@ -38,6 +38,7 @@ Les tests utilisent le build de production sur le port 3100. Un navigateur Chrom
 - Déclaration : quantité en kg ou tonnes, prix en FCFA, région, localité et précisions.
 - Profil de démonstration, notifications d’exemple et écran hors connexion.
 - Connexion (`/connexion`), inscription en deux étapes (`/inscription`) et récupération d’accès (`/mot-de-passe-oublie`), accessibles depuis le profil.
+- Espace agent (`/agent`) : contrôles terrain, corrections et pertes de stock, avec récapitulatif, historique et données partagées avec le catalogue de démonstration.
 
 Les écrans d’accès valident la saisie sans envoyer d’identifiants ni créer de compte. Le téléphone sénégalais et le mot de passe constituent une proposition d’interface à confirmer avec le Backend. Voir [le détail des écrans d’accès](docs/ecrans-acces.md).
 
@@ -46,6 +47,8 @@ Les brouillons sont stockés avec Dexie/IndexedDB dans le navigateur. Ils ne son
 La base PWA comprend un manifeste, des icônes et un service worker actif en production. L’installation sur téléphone nécessite HTTPS ; `localhost` permet les essais sur ordinateur. Un écran doit avoir été chargé avant de pouvoir être relu hors connexion. Les disponibilités du prototype sont fictives.
 
 Voir [les choix techniques et les points de raccordement](docs/frontend-mobile.md).
+
+Voir [les règles et limites de la simulation agent](docs/espace-agent.md). Ses opérations sont enregistrées sur l’appareil uniquement et ne modifient aucun stock réel.
 
 ## Documentation du développement
 

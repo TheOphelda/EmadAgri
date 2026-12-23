@@ -38,6 +38,8 @@ Le backend n’est pas initialisé dans cet incrément. `apps/api` et les contra
 
 ## Comportements livrés
 
+L’[espace agent](espace-agent.md) ajoute une simulation persistante de vérification, correction et perte. Le catalogue et les vues producteur relisent le même état local pour éviter les écarts entre écrans. Les profils et événements restent fictifs ; les autorisations et mouvements réels attendent les API.
+
 Les écrans de connexion, d’inscription et de récupération sont également disponibles ; voir [le document des écrans d’accès](ecrans-acces.md). Leurs formulaires sont exclus du cache de navigation PWA et ne stockent pas les identifiants.
 
 | Parcours                | Comportement                                                                                                        |

@@ -103,5 +103,6 @@ export const catalogLots = demoLots.filter(
   (lot) => lot.status === "verified" && lot.verifiedKg > lot.reservedKg,
 );
 export const ownLots = demoLots.filter((lot) => lot.producer === "Moussa Ndiaye");
-export const availableKg = (lot: Lot) => Math.max(0, lot.verifiedKg - lot.reservedKg);
+export const availableKg = (lot: Lot) =>
+  Math.max(0, Math.round(lot.verifiedKg * 1000) - Math.round(lot.reservedKg * 1000)) / 1000;
 export const products: Product[] = ["Oignons", "Tomates", "Carottes", "Poivrons"];

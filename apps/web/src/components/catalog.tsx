@@ -2,10 +2,16 @@
 import { useState } from "react";
 import { Search, SlidersHorizontal, Sprout } from "lucide-react";
 import { LotCard } from "./lot-card";
-import { catalogLots, products } from "@/lib/demo/lots";
+import { products } from "@/lib/demo/lots";
+import { useDemoStock } from "@/hooks/use-demo-stock";
+import { StockState } from "./stock-state";
 import { Button } from "./ui/button";
 
 export function Catalog() {
+  const { lots, loaded, error, refresh } = useDemoStock();
+  const catalogLots = lots.filter(
+    (lot) => lot.status === "verified" && lot.verifiedKg > lot.reservedKg,
+  );
   const [query, setQuery] = useState("");
   const [product, setProduct] = useState("Tous");
   const [region, setRegion] = useState("");
@@ -30,6 +36,7 @@ export function Catalog() {
     setProduct("Tous");
     setRegion("");
   }
+  if (!loaded || error) return <StockState error={error} retry={refresh} />;
   return (
     <>
       <div className="search-row">

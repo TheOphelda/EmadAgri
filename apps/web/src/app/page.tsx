@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,10 +13,17 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LotCard } from "@/components/lot-card";
-import { catalogLots, ownLots, availableKg } from "@/lib/demo/lots";
+import { availableKg } from "@/lib/demo/lots";
+import { useDemoStock } from "@/hooks/use-demo-stock";
+import { StockState } from "@/components/stock-state";
 import { number } from "@/lib/utils";
 
 export default function Home() {
+  const { lots, loaded, error, refresh } = useDemoStock();
+  const ownLots = lots.filter((lot) => lot.producer === "Moussa Ndiaye");
+  const catalogLots = lots.filter(
+    (lot) => lot.status === "verified" && lot.verifiedKg > lot.reservedKg,
+  );
   const stock = ownLots.reduce((sum, lot) => sum + availableKg(lot), 0);
   return (
     <div className="page-content">
@@ -102,32 +110,36 @@ export default function Home() {
           <h2 id="overview-title">Mon activité</h2>
           <span className="small-muted">Aperçu de démonstration</span>
         </div>
-        <div className="stats-grid">
-          <div>
-            <span className="stat-icon">
-              <Boxes size={21} />
-            </span>
-            <strong>
-              {number(stock)}
-              <small> kg</small>
-            </strong>
-            <p>Disponibles vérifiés</p>
+        {!loaded || error ? (
+          <StockState error={error} retry={refresh} />
+        ) : (
+          <div className="stats-grid">
+            <div>
+              <span className="stat-icon">
+                <Boxes size={21} />
+              </span>
+              <strong>
+                {number(stock)}
+                <small> kg</small>
+              </strong>
+              <p>Disponibles vérifiés</p>
+            </div>
+            <div>
+              <span className="stat-icon orange-text">
+                <ClipboardList size={21} />
+              </span>
+              <strong>{ownLots.length}</strong>
+              <p>Lots déclarés</p>
+            </div>
+            <div>
+              <span className="stat-icon">
+                <BadgeCheck size={21} />
+              </span>
+              <strong>{ownLots.filter((l) => l.status === "declared").length}</strong>
+              <p>À vérifier</p>
+            </div>
           </div>
-          <div>
-            <span className="stat-icon orange-text">
-              <ClipboardList size={21} />
-            </span>
-            <strong>{ownLots.length}</strong>
-            <p>Lots déclarés</p>
-          </div>
-          <div>
-            <span className="stat-icon">
-              <BadgeCheck size={21} />
-            </span>
-            <strong>{ownLots.filter((l) => l.status === "declared").length}</strong>
-            <p>À vérifier</p>
-          </div>
-        </div>
+        )}
       </section>
       <Link href="/mes-lots" className="notice-card">
         <span className="notice-icon">
@@ -135,7 +147,11 @@ export default function Home() {
         </span>
         <div>
           <strong>Un stock fiable, une vente sereine</strong>
-          <p>Votre lot de tomates attend sa vérification par un agent.</p>
+          <p>
+            {ownLots.some((lot) => lot.status === "declared")
+              ? "Votre lot de tomates attend sa vérification par un agent."
+              : "Vos lots de démonstration ont été vérifiés. Consultez leurs disponibilités à jour."}
+          </p>
         </div>
       </Link>
       <section aria-labelledby="market-title">
@@ -148,11 +164,13 @@ export default function Home() {
             Tout voir
           </Link>
         </div>
-        <div className="catalog-grid home-catalog">
-          {catalogLots.slice(0, 4).map((lot) => (
-            <LotCard key={lot.id} lot={lot} />
-          ))}
-        </div>
+        {loaded && !error && (
+          <div className="catalog-grid home-catalog">
+            {catalogLots.slice(0, 4).map((lot) => (
+              <LotCard key={lot.id} lot={lot} />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

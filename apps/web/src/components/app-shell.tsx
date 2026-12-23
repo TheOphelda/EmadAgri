@@ -13,6 +13,8 @@ import {
   UserRound,
   WifiOff,
   Sprout,
+  ClipboardCheck,
+  History,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AuthShell, authPaths } from "@/components/auth/auth-shell";
@@ -35,6 +37,15 @@ function subscribeOnline(callback: () => void) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  const agentMode = path === "/agent" || path.startsWith("/agent/");
+  const currentNavigation = agentMode
+    ? [
+        { href: "/agent", label: "Terrain", icon: ClipboardCheck },
+        { href: "/agent/lots", label: "Lots", icon: PackageOpen },
+        { href: "/agent/historique", label: "Journal", icon: History },
+        { href: "/", label: "Producteur", icon: UserRound },
+      ]
+    : navigation;
   const online = useSyncExternalStore(
     subscribeOnline,
     () => navigator.onLine,
@@ -59,9 +70,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Image src="/brand/logo.png" alt="EMAD AGRI" width={200} height={30} priority />
         </Link>
         <p className="sidebar-tagline">Du champ au marché.</p>
-        <p className="nav-caption">MON ESPACE</p>
+        <p className="nav-caption">{agentMode ? "AGENT · DÉMONSTRATION" : "MON ESPACE"}</p>
         <nav aria-label="Navigation principale ordinateur">
-          {navigation.map(({ href, label, icon: Icon }) => (
+          {currentNavigation.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
@@ -107,7 +118,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {!online && (
           <div role="status" className="network-banner">
             <WifiOff size={18} />
-            Hors connexion. Vos brouillons restent sur cet appareil.
+            {agentMode
+              ? "Hors connexion. Les simulations restent sur cet appareil et ne sont pas envoyées."
+              : "Hors connexion. Vos brouillons restent sur cet appareil."}
           </div>
         )}
         {workerError && (
@@ -122,8 +135,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Du champ au marché. <span>Fait pour nos territoires.</span>
         </footer>
       </div>
-      <nav className="bottom-nav" aria-label="Navigation principale mobile">
-        {navigation.map(({ href, label, icon: Icon }) => (
+      <nav
+        className={cn("bottom-nav", agentMode && "agent-bottom-nav")}
+        aria-label="Navigation principale mobile"
+      >
+        {currentNavigation.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
             href={href}
@@ -145,5 +161,5 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 function isActive(path: string, href: string) {
-  return href === "/" ? path === href : path.startsWith(href);
+  return href === "/" || href === "/agent" ? path === href : path.startsWith(href);
 }
