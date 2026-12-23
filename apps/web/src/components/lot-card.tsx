@@ -4,7 +4,13 @@ import { BadgeCheck, MapPin, Package } from "lucide-react";
 import { availableKg, type Lot } from "@/lib/demo/lots";
 import { money, number } from "@/lib/utils";
 
-export function ProductVisual({ lot, large = false }: { lot: Lot; large?: boolean }) {
+export function ProductVisual({
+  lot,
+  large = false,
+}: {
+  lot: Pick<Lot, "product" | "image">;
+  large?: boolean;
+}) {
   return (
     <div
       className={`product-visual ${large ? "large" : ""} ${lot.product === "Oignons" ? "onion-visual" : ""}`}

@@ -87,7 +87,9 @@ La validation sur navigateur desktop avec viewport mobile ne remplace pas une re
 
 Recette de ce premier incrément : build de production, contrôle TypeScript et ESLint réussis ; 16 parcours Playwright réussis avec Chrome installé, aux formats 390 × 844 et 1 440 × 1 000, avec contrôles complémentaires de débordement à 320 px. Le formulaire déjà visité a également été rechargé et enregistré sans réseau. Les captures de contrôle sont locales et exclues du suivi Git.
 
-Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles, synchronisation, espace agent, commandes, règlements, commissions, livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
+Le [parcours acheteur](parcours-acheteur.md) permet de préparer une commande directe par lot, de réserver dans la simulation, de consulter la commande et de l’annuler. Les quantités réservées sont partagées avec le catalogue et les vues agent et producteur.
+
+Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent et les commandes, synchronisation, règlements, commissions, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 
 ## Provenance des ressources
 

@@ -1,9 +1,14 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { initialAgentLots, readDemoStock, type StockEvent } from "@/lib/agent/stock";
+import type { DemoOrder } from "@/lib/buyer/types";
 
 export function useDemoStock() {
-  const [data, setData] = useState({ lots: initialAgentLots, events: [] as StockEvent[] });
+  const [data, setData] = useState({
+    lots: initialAgentLots,
+    events: [] as StockEvent[],
+    orders: [] as DemoOrder[],
+  });
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const refresh = useCallback(async () => {

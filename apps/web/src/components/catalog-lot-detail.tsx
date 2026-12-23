@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useDemoStock } from "@/hooks/use-demo-stock";
 import { StockState } from "@/components/stock-state";
 import NotFound from "@/app/not-found";
-import { BadgeCheck, MapPin, Package, ShieldCheck } from "lucide-react";
+import { BadgeCheck, MapPin } from "lucide-react";
+import { ReserveLot } from "@/components/buyer/reserve-lot";
 import { ProductVisual } from "@/components/lot-card";
 import { availableKg } from "@/lib/demo/lots";
 import { money, number } from "@/lib/utils";
@@ -42,24 +43,28 @@ export function CatalogLotDetail({ id }: { id: string }) {
             {money(lot.pricePerKg)}
             <span> / kg</span>
           </p>
-          <dl className="detail-facts">
-            <div>
-              <dt>Disponible</dt>
-              <dd>{number(availableKg(lot))} kg</dd>
-            </div>
-            <div>
-              <dt>Commande minimale</dt>
-              <dd>{number(lot.minimumKg)} kg</dd>
-            </div>
-            <div>
-              <dt>Stock vérifié</dt>
-              <dd>{number(lot.verifiedKg)} kg</dd>
-            </div>
-            <div>
-              <dt>Déjà réservés</dt>
-              <dd>{number(lot.reservedKg)} kg</dd>
-            </div>
-          </dl>
+          <ReserveLot key={lot.id} lot={lot} />
+          <details className="buyer-stock-details">
+            <summary>Informations sur le stock</summary>
+            <dl className="detail-facts">
+              <div>
+                <dt>Disponible</dt>
+                <dd>{number(availableKg(lot))} kg</dd>
+              </div>
+              <div>
+                <dt>Commande minimale</dt>
+                <dd>{number(lot.minimumKg)} kg</dd>
+              </div>
+              <div>
+                <dt>Stock vérifié</dt>
+                <dd>{number(lot.verifiedKg)} kg</dd>
+              </div>
+              <div>
+                <dt>Déjà réservés</dt>
+                <dd>{number(lot.reservedKg)} kg</dd>
+              </div>
+            </dl>
+          </details>
           <div className="producer-row">
             <span className="avatar small">
               {lot.producer
@@ -70,20 +75,6 @@ export function CatalogLotDetail({ id }: { id: string }) {
             <div>
               <span className="small-muted">Producteur · profil fictif</span>
               <strong>{lot.producer}</strong>
-            </div>
-          </div>
-          <div className="notice-card">
-            <ShieldCheck size={24} />
-            <p>Le stock est confirmé par un agent avant publication au marché.</p>
-          </div>
-          <div className="demo-order">
-            <Package size={23} />
-            <div>
-              <strong>Les commandes arrivent prochainement</strong>
-              <p>
-                La réservation sera activée après raccordement à l’API. Aucun stock n’est réservé
-                ici.
-              </p>
             </div>
           </div>
         </div>

@@ -36,15 +36,15 @@ test("catalogue : recherche, région, état vide et exclusion des lots non véri
   await expect(page.locator(".lot-card")).toContainText("Tomates");
 });
 
-test("fiche : quantité disponible nette des réservations, aucune commande simulée", async ({
+test("fiche : disponibilité nette et préparation de commande sans réservation immédiate", async ({
   page,
 }) => {
   await page.goto("/catalogue/LOT-001");
   await expect(page.getByRole("heading", { name: "Oignons", exact: true })).toBeVisible();
   await expect(page.locator(".detail-facts")).toContainText(/1[\s\u202f\u00a0]500 kg/);
   await expect(page.locator(".detail-facts")).toContainText(/2[\s\u202f\u00a0]000 kg/);
-  await expect(page.getByText("Les commandes arrivent prochainement")).toBeVisible();
-  await expect(page.getByRole("button", { name: /commander|réserver/i })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Commander ce lot", exact: true })).toBeVisible();
+  await expect(page.getByLabel("Quantité souhaitée", { exact: true })).toHaveValue("50");
   await page.goto("/catalogue/LOT-005");
   await expect(page.getByRole("heading", { name: "Ce contenu est introuvable" })).toBeVisible();
 });

@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from "dexie";
 import { demoLots, type Lot } from "@/lib/demo/lots";
+import type { DemoOrder } from "@/lib/buyer/types";
 
 export const demoAgent = {
   id: "AGENT-DEMO-01",
@@ -49,28 +50,31 @@ export const inAgentSector = (lot: Lot) => demoAgent.producers.includes(lot.prod
 type StockDatabase = Dexie & {
   lots: EntityTable<AgentLot, "id">;
   events: EntityTable<StockEvent, "id">;
+  orders: EntityTable<DemoOrder, "id">;
 };
 let database: StockDatabase | undefined;
-function db() {
+export function demoStockDatabase() {
   if (!database) {
     database = new Dexie("emad-agri-stock-demo-v1") as StockDatabase;
     database.version(1).stores({ lots: "id", events: "id, lotId, createdAt" });
+    database.version(2).stores({ orders: "id, lotId, buyerId, createdAt, status" });
   }
   return database;
 }
 
 export async function readDemoStock() {
-  const database = db();
-  return database.transaction("rw", database.lots, database.events, async () => {
+  const database = demoStockDatabase();
+  return database.transaction("rw", database.lots, database.events, database.orders, async () => {
     if ((await database.lots.count()) === 0) await database.lots.bulkAdd(initialAgentLots);
     return {
       lots: await database.lots.toArray(),
       events: await database.events.orderBy("createdAt").reverse().toArray(),
+      orders: await database.orders.orderBy("createdAt").reverse().toArray(),
     };
   });
 }
 
-function grams(value: string): number {
+export function grams(value: string): number {
   const normalized = value.trim().replace(",", ".");
   if (!/^\d{1,9}(?:\.\d{1,3})?$/.test(normalized))
     throw new Error("Saisissez une quantité en kg, avec au plus 3 décimales.");
@@ -113,7 +117,7 @@ export function previewStockOperation(lot: AgentLot, command: StockCommand) {
 }
 
 export async function commitDemoStock(command: StockCommand) {
-  const database = db();
+  const database = demoStockDatabase();
   await database.transaction("rw", database.lots, database.events, async () => {
     const duplicate = await database.events.get(command.id);
     if (duplicate) return;
@@ -150,8 +154,9 @@ export async function commitDemoStock(command: StockCommand) {
 }
 
 export async function resetDemoStock() {
-  const database = db();
-  await database.transaction("rw", database.lots, database.events, async () => {
+  const database = demoStockDatabase();
+  await database.transaction("rw", database.lots, database.events, database.orders, async () => {
+    await database.orders.clear();
     await database.events.clear();
     await database.lots.clear();
     await database.lots.bulkAdd(initialAgentLots);
@@ -159,7 +164,7 @@ export async function resetDemoStock() {
   notifyStockChange();
 }
 
-function notifyStockChange() {
+export function notifyStockChange() {
   window.dispatchEvent(new Event("emad-stock-updated"));
   if ("BroadcastChannel" in window) {
     const channel = new BroadcastChannel("emad-stock-demo");

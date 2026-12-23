@@ -45,7 +45,7 @@ L’application n’offre pas de modification ou de suppression individuelle des
 
 Les lots portent une version locale. La confirmation compare la version préparée à la version courante dans la transaction. Une saisie préparée dans un deuxième onglet est refusée si un premier onglet a modifié le lot entre-temps. Le formulaire permet alors de revenir à la saisie et de refaire son récapitulatif. Un identifiant d’opération déjà enregistré ne produit pas une deuxième écriture. Ces mécanismes locaux ne prouvent pas l’idempotence ni la concurrence d’un futur service distant.
 
-Les vues sont rafraîchies après les opérations et via BroadcastChannel entre les onglets du même navigateur. Le journal et l’état persistent après rechargement. L’option « Réinitialiser la simulation » exige une confirmation et efface uniquement les états et événements de démonstration ; les brouillons producteur ne sont pas supprimés.
+Les vues sont rafraîchies après les opérations et via BroadcastChannel entre les onglets du même navigateur. Le journal et l’état persistent après rechargement. L’option « Réinitialiser la simulation » exige une confirmation et rétablit les états de départ en effaçant l’historique et les commandes de démonstration ; les brouillons producteur ne sont pas supprimés. Le [parcours acheteur](parcours-acheteur.md) précise la migration vers le schéma version 2 et la gestion des réservations partagées.
 
 ## Hors connexion et limites
 

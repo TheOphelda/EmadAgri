@@ -1,0 +1,214 @@
+"use client";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { useDemoStock } from "@/hooks/use-demo-stock";
+import { useOnline } from "@/hooks/use-online";
+import { StockState } from "@/components/stock-state";
+import { Button } from "@/components/ui/button";
+import { BuyerRuleError, cancelDemoOrder } from "@/lib/buyer/orders";
+import { demoBuyerId } from "@/lib/buyer/types";
+import { money, number } from "@/lib/utils";
+import { orderDate, OrderProduct, OrderStatus } from "./order-common";
+
+export function OrderDetail({ id }: { id: string }) {
+  const { orders, loaded, error: storageError, refresh } = useDemoStock();
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [cancelled, setCancelled] = useState(false);
+  const confirmationHeading = useRef<HTMLHeadingElement>(null);
+  const online = useOnline();
+  const order = orders.find((item) => item.id === id && item.buyerId === demoBuyerId);
+  function askCancel() {
+    setConfirming(true);
+    requestAnimationFrame(() => {
+      confirmationHeading.current?.focus();
+      confirmationHeading.current?.scrollIntoView({ block: "center" });
+    });
+  }
+  async function cancel() {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await cancelDemoOrder(id);
+      await refresh();
+      setConfirming(false);
+      setCancelled(true);
+    } catch (error) {
+      setError(
+        error instanceof BuyerRuleError
+          ? error.message
+          : "L’annulation n’a pas été enregistrée. Votre réservation reste inchangée.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (!loaded || storageError)
+    return (
+      <div className="page-content buyer-page">
+        <StockState error={storageError} retry={refresh} />
+      </div>
+    );
+  if (!order)
+    return (
+      <div className="page-content buyer-page">
+        <div className="buyer-empty">
+          <h1>Commande introuvable</h1>
+          <p>Cette commande n’est pas disponible sur cet appareil.</p>
+          <Button asChild variant="outline">
+            <Link href="/commandes">Mes commandes</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  return (
+    <div className="page-content buyer-page order-detail-page">
+      <Link className="back-link" href="/commandes">
+        Retour à mes commandes
+      </Link>
+      <div className="buyer-order-heading">
+        <div>
+          <p className="buyer-overline">COMMANDE DE DÉMONSTRATION</p>
+          <h1>{order.reference}</h1>
+          <p>Créée le {orderDate(order.createdAt)}</p>
+        </div>
+        <OrderStatus status={order.status} />
+      </div>
+      {cancelled && (
+        <p role="status" className="buyer-cancel-result">
+          Réservation annulée. Les {number(order.quantityKg)} kg ont été restitués au disponible de
+          démonstration.
+        </p>
+      )}
+      <div className="buyer-checkout-grid">
+        <div className="buyer-checkout-main">
+          <OrderProduct product={order.product} quantityKg={order.quantityKg} />
+          <section className="buyer-order-section">
+            <h2>
+              {order.status === "reserved"
+                ? "Votre quantité est réservée en démo"
+                : "Cette réservation est annulée"}
+            </h2>
+            <p>
+              {order.status === "reserved"
+                ? "La quantité est déduite du disponible local du lot. Aucun producteur n’a reçu de demande et aucun paiement n’a été effectué."
+                : "La quantité réservée par cette commande a été libérée. Les autres réservations du lot sont conservées."}
+            </p>
+            {order.cancelledAt && (
+              <p className="buyer-order-date">Annulée le {orderDate(order.cancelledAt)}</p>
+            )}
+          </section>
+          <section className="buyer-order-section">
+            <h2>{order.mode === "pickup" ? "Retrait chez le producteur" : "Livraison demandée"}</h2>
+            <p>
+              {order.mode === "pickup"
+                ? `${order.product.town}, ${order.product.region}. Le point exact et le créneau restent à convenir.`
+                : order.address}
+            </p>
+            {order.mode === "delivery_request" && (
+              <p>Disponibilité et tarif à confirmer. Aucun transport n’est réservé.</p>
+            )}
+          </section>
+          {order.note && (
+            <section className="buyer-order-section">
+              <h2>Votre précision</h2>
+              <p>{order.note}</p>
+            </section>
+          )}
+          <section className="buyer-order-section">
+            <h2>Historique</h2>
+            <ul className="buyer-order-history">
+              <li>
+                <span>Réservation locale enregistrée</span>
+                <time dateTime={order.createdAt}>{orderDate(order.createdAt)}</time>
+              </li>
+              {order.cancelledAt && (
+                <li>
+                  <span>Réservation annulée, quantité libérée</span>
+                  <time dateTime={order.cancelledAt}>{orderDate(order.cancelledAt)}</time>
+                </li>
+              )}
+            </ul>
+          </section>
+        </div>
+        <aside className="buyer-summary">
+          <h2>Montant de la commande</h2>
+          <dl>
+            <div>
+              <dt>
+                {number(order.quantityKg)} kg × {money(order.pricePerKg)}
+              </dt>
+              <dd>{money(order.productsTotalXof)}</dd>
+            </div>
+            <div>
+              <dt>Transport</dt>
+              <dd>{order.mode === "pickup" ? "Retrait sur place" : "À confirmer"}</dd>
+            </div>
+            <div className="buyer-total">
+              <dt>Montant des produits</dt>
+              <dd>{money(order.productsTotalXof)}</dd>
+            </div>
+          </dl>
+          <p className="buyer-field-hint">Hors transport. Aucun règlement enregistré.</p>
+          <Link href="/catalogue" className="buyer-return-market">
+            Revenir au marché
+          </Link>
+        </aside>
+      </div>
+      {order.status === "reserved" && (
+        <section className="buyer-cancel-section">
+          <p>
+            Cette réservation de démonstration reste active jusqu’à son annulation ou la
+            réinitialisation des stocks.
+          </p>
+          {error && (
+            <p role="alert" className="buyer-error">
+              {error}
+            </p>
+          )}
+          {confirming ? (
+            <div className="buyer-cancel-confirm">
+              <h2 ref={confirmationHeading} tabIndex={-1}>
+                Annuler cette réservation ?
+              </h2>
+              <p>
+                Les {number(order.quantityKg)} kg réservés par cette commande seront remis à
+                disposition. Les autres commandes ne seront pas modifiées.
+              </p>
+              <div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={busy}
+                  onClick={() => setConfirming(false)}
+                >
+                  Garder ma réservation
+                </Button>
+                <button
+                  type="button"
+                  className="buyer-danger-button"
+                  disabled={busy || !online}
+                  onClick={cancel}
+                >
+                  {busy ? "Annulation…" : "Confirmer l’annulation"}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="buyer-cancel-trigger"
+              disabled={!online}
+              onClick={askCancel}
+            >
+              Annuler la réservation
+            </button>
+          )}
+          {!online && <p className="buyer-field-error">Reconnectez-vous pour annuler.</p>}
+        </section>
+      )}
+    </div>
+  );
+}

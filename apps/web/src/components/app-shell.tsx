@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { useOnline } from "@/hooks/use-online";
 import {
   Bell,
   House,
@@ -15,6 +16,7 @@ import {
   Sprout,
   ClipboardCheck,
   History,
+  ShoppingBag,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AuthShell, authPaths } from "@/components/auth/auth-shell";
@@ -26,18 +28,11 @@ const navigation = [
   { href: "/mes-lots", label: "Mes lots", icon: PackageOpen },
   { href: "/profil", label: "Profil", icon: UserRound },
 ];
-function subscribeOnline(callback: () => void) {
-  window.addEventListener("online", callback);
-  window.addEventListener("offline", callback);
-  return () => {
-    window.removeEventListener("online", callback);
-    window.removeEventListener("offline", callback);
-  };
-}
-
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const agentMode = path === "/agent" || path.startsWith("/agent/");
+  const buyerMode = path.startsWith("/catalogue") || path.startsWith("/commandes");
+  const checkoutMode = path === "/commandes/nouvelle";
   const currentNavigation = agentMode
     ? [
         { href: "/agent", label: "Terrain", icon: ClipboardCheck },
@@ -45,12 +40,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         { href: "/agent/historique", label: "Journal", icon: History },
         { href: "/", label: "Producteur", icon: UserRound },
       ]
-    : navigation;
-  const online = useSyncExternalStore(
-    subscribeOnline,
-    () => navigator.onLine,
-    () => true,
-  );
+    : buyerMode
+      ? [
+          { href: "/catalogue", label: "Marché", icon: LayoutGrid },
+          { href: "/commandes", label: "Commandes", icon: ShoppingBag },
+          { href: "/connexion", label: "Compte", icon: UserRound },
+        ]
+      : navigation;
+  const online = useOnline();
   const [workerError, setWorkerError] = useState(false);
   useEffect(() => {
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
@@ -61,16 +58,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return <AuthShell online={online}>{children}</AuthShell>;
   }
   return (
-    <div className="app-layout">
+    <div className={cn("app-layout", buyerMode && "buyer-mode", checkoutMode && "checkout-view")}>
       <a href="#contenu" className="skip-link">
         Aller au contenu
       </a>
       <aside className="desktop-sidebar">
-        <Link href="/" aria-label="EMAD AGRI, accueil" className="sidebar-brand">
+        <Link
+          href={buyerMode ? "/catalogue" : "/"}
+          aria-label={buyerMode ? "EMAD AGRI, marché" : "EMAD AGRI, accueil"}
+          className="sidebar-brand"
+        >
           <Image src="/brand/logo.png" alt="EMAD AGRI" width={200} height={30} priority />
         </Link>
         <p className="sidebar-tagline">Du champ au marché.</p>
-        <p className="nav-caption">{agentMode ? "AGENT · DÉMONSTRATION" : "MON ESPACE"}</p>
+        <p className="nav-caption">
+          {agentMode ? "AGENT · DÉMONSTRATION" : buyerMode ? "ESPACE ACHETEUR" : "MON ESPACE"}
+        </p>
         <nav aria-label="Navigation principale ordinateur">
           {currentNavigation.map(({ href, label, icon: Icon }) => (
             <Link
@@ -97,19 +100,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="app-main">
         <header className="topbar">
-          <Link href="/" aria-label="EMAD AGRI, accueil">
+          <Link
+            href={buyerMode ? "/catalogue" : "/"}
+            aria-label={buyerMode ? "EMAD AGRI, marché" : "EMAD AGRI, accueil"}
+          >
             <Image src="/brand/logo.png" alt="EMAD AGRI" width={176} height={26} priority />
           </Link>
           <div className="header-actions">
             <span className="country-label">Sénégal</span>
-            <Link
-              href="/notifications"
-              className="icon-button notification-link"
-              aria-label="Voir les notifications"
-            >
-              <Bell size={22} />
-              <span className="notification-dot" />
-            </Link>
+            {buyerMode ? (
+              <Link href="/commandes" className="icon-button" aria-label="Voir mes commandes">
+                <ShoppingBag size={22} />
+              </Link>
+            ) : (
+              <Link
+                href="/notifications"
+                className="icon-button notification-link"
+                aria-label="Voir les notifications"
+              >
+                <Bell size={22} />
+                <span className="notification-dot" />
+              </Link>
+            )}
           </div>
         </header>
         <div className="demo-strip">
@@ -120,7 +132,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <WifiOff size={18} />
             {agentMode
               ? "Hors connexion. Les simulations restent sur cet appareil et ne sont pas envoyées."
-              : "Hors connexion. Vos brouillons restent sur cet appareil."}
+              : buyerMode
+                ? "Hors connexion. Reconnectez-vous pour réserver ou annuler."
+                : "Hors connexion. Vos brouillons restent sur cet appareil."}
           </div>
         )}
         {workerError && (
@@ -132,31 +146,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <footer className="page-footer">
-          Du champ au marché. <span>Fait pour nos territoires.</span>
+          {buyerMode ? (
+            "EMAD AGRI · Sénégal"
+          ) : (
+            <>
+              Du champ au marché. <span>Fait pour nos territoires.</span>
+            </>
+          )}
         </footer>
       </div>
-      <nav
-        className={cn("bottom-nav", agentMode && "agent-bottom-nav")}
-        aria-label="Navigation principale mobile"
-      >
-        {currentNavigation.map(({ href, label, icon: Icon }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={isActive(path, href) ? "page" : undefined}
-            className={cn(
-              "bottom-link",
-              isActive(path, href) && "active",
-              href === "/lots/nouveau" && "create-link",
-            )}
-          >
-            <span className="nav-icon">
-              <Icon size={23} aria-hidden="true" />
-            </span>
-            <span>{label}</span>
-          </Link>
-        ))}
-      </nav>
+      {!checkoutMode && (
+        <nav
+          className={cn(
+            "bottom-nav",
+            agentMode && "agent-bottom-nav",
+            buyerMode && "buyer-bottom-nav",
+          )}
+          aria-label="Navigation principale mobile"
+        >
+          {currentNavigation.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive(path, href) ? "page" : undefined}
+              className={cn(
+                "bottom-link",
+                isActive(path, href) && "active",
+                href === "/lots/nouveau" && "create-link",
+              )}
+            >
+              <span className="nav-icon">
+                <Icon size={23} aria-hidden="true" />
+              </span>
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

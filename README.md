@@ -42,7 +42,9 @@ Les tests utilisent le build de production sur le port 3100. Un navigateur Chrom
 
 Les écrans d’accès valident la saisie sans envoyer d’identifiants ni créer de compte. Le téléphone sénégalais et le mot de passe constituent une proposition d’interface à confirmer avec le Backend. Voir [le détail des écrans d’accès](docs/ecrans-acces.md).
 
-Les brouillons sont stockés avec Dexie/IndexedDB dans le navigateur. Ils ne sont ni transmis ni publiés. Les commandes et paiements ne sont pas activés.
+Les brouillons sont stockés avec Dexie/IndexedDB dans le navigateur. Ils ne sont ni transmis ni publiés. Les commandes sont des simulations locales ; les paiements ne sont pas activés.
+
+Le parcours acheteur part d’une fiche du catalogue : quantité, récupération des produits, récapitulatif puis réservation de démonstration. Les commandes se retrouvent dans `/commandes`. Leur annulation restitue uniquement la quantité concernée. Voir [les règles du parcours acheteur](docs/parcours-acheteur.md).
 
 La base PWA comprend un manifeste, des icônes et un service worker actif en production. L’installation sur téléphone nécessite HTTPS ; `localhost` permet les essais sur ordinateur. Un écran doit avoir été chargé avant de pouvoir être relu hors connexion. Les disponibilités du prototype sont fictives.
 

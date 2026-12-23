@@ -40,7 +40,7 @@ export function AgentHistory() {
           <section className="agent-reset">
             <h2>Recommencer la démonstration</h2>
             <p>
-              Rétablit les stocks fictifs de départ et efface uniquement l’historique de cette
+              Rétablit les stocks fictifs de départ et efface l’historique et les commandes de cette
               simulation. Vos brouillons de déclaration sont conservés.
             </p>
             {resetError && (
@@ -50,7 +50,9 @@ export function AgentHistory() {
             )}
             {confirm ? (
               <div className="delete-confirm">
-                <p>Effacer les opérations locales et rétablir les stocks de démonstration ?</p>
+                <p>
+                  Effacer les commandes et l’historique de démonstration, puis rétablir les stocks ?
+                </p>
                 <div>
                   <Button
                     type="button"

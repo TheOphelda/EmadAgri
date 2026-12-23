@@ -3,6 +3,7 @@ import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import "./auth.css";
 import "./agent.css";
+import "./buyer.css";
 import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {
