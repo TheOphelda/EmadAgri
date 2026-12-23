@@ -60,6 +60,8 @@ Voir [les règles et limites de la simulation agent](docs/espace-agent.md). Ses 
 
 ## Documentation du développement
 
+L’accueil producteur regroupe les ventes réceptionnées, les encaissements, les stocks et les soldes, avec filtres de période et accès aux commandes à traiter. Voir [les définitions du tableau de bord](docs/tableau-de-bord-producteur.md).
+
 Le planning technique répartit les tâches Frontend et Backend sur quatre semaines, avec les contrats API et les livrables hebdomadaires.
 
 - [Consulter le planning et les listes de tâches](docs/planning-technique-front-backend-1-mois.md)

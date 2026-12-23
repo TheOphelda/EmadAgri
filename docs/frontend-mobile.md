@@ -93,6 +93,8 @@ Les [commandes reçues côté producteur](commandes-producteur.md) ajoutent la c
 
 Le [suivi des paiements et règlements](paiements-reglements.md) ajoute la déclaration de versements, leur constat ou refus motivé, les acomptes et le solde, avec des vues dédiées dans les deux espaces. Les règlements restent des données de démonstration indépendantes du stock et de la réception.
 
+Le [tableau de bord producteur](tableau-de-bord-producteur.md), sur `/`, synthétise les ventes réceptionnées et encaissements par période, les soldes actuels, les tâches et les stocks vérifiés. Ses chiffres proviennent des parcours partagés ; les réservations ne sont pas présentées comme des ventes.
+
 Restent à développer : authentification serveur et vérification de possession du téléphone, profils persistants, photos de lots, API réelles pour les contrôles agent, les commandes et les règlements, synchronisation, commissions, rapprochement financier habilité, organisation réelle des livraisons, notifications serveur, audio Wolof validé et administration. Les fonctions IA restent hors de ce premier incrément.
 
 ## Provenance des ressources
