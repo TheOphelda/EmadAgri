@@ -9,6 +9,7 @@ import { BuyerRuleError, cancelDemoOrder } from "@/lib/buyer/orders";
 import { demoBuyerId } from "@/lib/buyer/types";
 import { money, number } from "@/lib/utils";
 import { orderDate, OrderProduct, OrderStatus } from "./order-common";
+import { OrderTimeline } from "@/components/orders/order-timeline";
 
 export function OrderDetail({ id }: { id: string }) {
   const { orders, loaded, error: storageError, refresh } = useDemoStock();
@@ -87,15 +88,36 @@ export function OrderDetail({ id }: { id: string }) {
           <OrderProduct product={order.product} quantityKg={order.quantityKg} />
           <section className="buyer-order-section">
             <h2>
-              {order.status === "reserved"
-                ? "Votre quantité est réservée en démo"
-                : "Cette réservation est annulée"}
+              {
+                {
+                  reserved: "Votre quantité est réservée en démo",
+                  confirmed: "Commande confirmée par le producteur",
+                  preparing: "Votre commande est en préparation",
+                  ready:
+                    order.mode === "pickup"
+                      ? "Commande prête pour retrait"
+                      : "Commande prête pour collecte",
+                  cancelled: "Cette réservation est annulée",
+                }[order.status]
+              }
             </h2>
             <p>
-              {order.status === "reserved"
-                ? "La quantité est déduite du disponible local du lot. Aucun producteur n’a reçu de demande et aucun paiement n’a été effectué."
-                : "La quantité réservée par cette commande a été libérée. Les autres réservations du lot sont conservées."}
+              {
+                {
+                  reserved:
+                    "La quantité est déduite du disponible local du lot. Aucun producteur n’a reçu de demande et aucun paiement n’a été effectué.",
+                  confirmed:
+                    "Le producteur de démonstration a accepté la commande. La quantité reste réservée.",
+                  preparing:
+                    "Le producteur prépare les produits dans la démonstration. Le stock reste réservé ; aucun paiement n’est enregistré.",
+                  ready:
+                    "La préparation est terminée dans la démonstration. La remise des produits et le transport ne sont pas encore enregistrés.",
+                  cancelled:
+                    "La quantité réservée par cette commande a été libérée. Les autres réservations du lot sont conservées.",
+                }[order.status]
+              }
             </p>
+            {order.cancellationReason && <p>Motif : {order.cancellationReason}</p>}
             {order.cancelledAt && (
               <p className="buyer-order-date">Annulée le {orderDate(order.cancelledAt)}</p>
             )}
@@ -119,18 +141,7 @@ export function OrderDetail({ id }: { id: string }) {
           )}
           <section className="buyer-order-section">
             <h2>Historique</h2>
-            <ul className="buyer-order-history">
-              <li>
-                <span>Réservation locale enregistrée</span>
-                <time dateTime={order.createdAt}>{orderDate(order.createdAt)}</time>
-              </li>
-              {order.cancelledAt && (
-                <li>
-                  <span>Réservation annulée, quantité libérée</span>
-                  <time dateTime={order.cancelledAt}>{orderDate(order.cancelledAt)}</time>
-                </li>
-              )}
-            </ul>
+            <OrderTimeline order={order} />
           </section>
         </div>
         <aside className="buyer-summary">
@@ -208,6 +219,12 @@ export function OrderDetail({ id }: { id: string }) {
           )}
           {!online && <p className="buyer-field-error">Reconnectez-vous pour annuler.</p>}
         </section>
+      )}
+      {order.status !== "reserved" && order.status !== "cancelled" && (
+        <p className="buyer-local-note">
+          La commande a été acceptée. Une demande d’annulation à ce stade doit être traitée avec
+          EMAD AGRI ; elle n’est pas activée dans ce prototype.
+        </p>
       )}
     </div>
   );

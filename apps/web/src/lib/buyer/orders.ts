@@ -1,6 +1,7 @@
 import { demoStockDatabase, grams, notifyStockChange, type AgentLot } from "@/lib/agent/stock";
 import { availableKg } from "@/lib/demo/lots";
 import { number } from "@/lib/utils";
+import { orderActivities, orderVersion } from "@/lib/orders/workflow";
 import {
   demoBuyerId,
   orderReference,
@@ -82,6 +83,7 @@ export async function createDemoOrder(command: OrderCommand): Promise<DemoOrder>
       lotId: lot.id,
       buyerId: demoBuyerId,
       status: "reserved",
+      version: 1,
       createdAt: new Date().toISOString(),
       product: {
         product: lot.product,
@@ -97,6 +99,17 @@ export async function createDemoOrder(command: OrderCommand): Promise<DemoOrder>
       address: command.mode === "delivery_request" ? command.address.trim() : "",
       note: command.note.trim(),
     };
+    order.activities = [
+      {
+        id: `${order.id}-created`,
+        status: "reserved",
+        at: order.createdAt,
+        actorId: demoBuyerId,
+        actorName: "Acheteur de démonstration",
+        role: "buyer",
+        note: "",
+      },
+    ];
     requireOnline();
     await database.orders.add(order);
     await database.lots.put({
@@ -118,6 +131,10 @@ export async function cancelDemoOrder(id: string) {
     if (!order || order.buyerId !== demoBuyerId)
       throw new BuyerRuleError("Cette commande est introuvable.");
     if (order.status === "cancelled") return;
+    if (order.status !== "reserved")
+      throw new BuyerRuleError(
+        "Le producteur a déjà accepté cette commande. L’annulation à ce stade doit être traitée avec EMAD AGRI.",
+      );
     const lot = await database.lots.get(order.lotId);
     if (!lot)
       throw new BuyerRuleError(
@@ -128,10 +145,25 @@ export async function cancelDemoOrder(id: string) {
       throw new BuyerRuleError(
         "Les réservations sont incohérentes. Aucune quantité n’a été restituée.",
       );
+    const now = new Date().toISOString();
     await database.orders.put({
       ...order,
       status: "cancelled",
-      cancelledAt: new Date().toISOString(),
+      cancelledAt: now,
+      cancelledBy: "buyer",
+      version: orderVersion(order) + 1,
+      activities: [
+        ...orderActivities(order),
+        {
+          id: crypto.randomUUID(),
+          status: "cancelled",
+          at: now,
+          actorId: demoBuyerId,
+          actorName: "Acheteur de démonstration",
+          role: "buyer",
+          note: "",
+        },
+      ],
     });
     await database.lots.put({ ...lot, reservedKg: remainingG / 1000, version: lot.version + 1 });
   });

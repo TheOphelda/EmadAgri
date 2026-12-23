@@ -13,14 +13,28 @@ export type OrderCommand = OrderSelection & {
   expectedVersion: number;
   expectedPricePerKg: number;
 };
+export type OrderStage = "reserved" | "confirmed" | "preparing" | "ready" | "cancelled";
+export type OrderActivity = {
+  id: string;
+  status: OrderStage;
+  at: string;
+  actorId: string;
+  actorName: string;
+  role: "buyer" | "producer";
+  note: string;
+};
 export type DemoOrder = {
   id: string;
   reference: string;
   lotId: string;
   buyerId: string;
-  status: "reserved" | "cancelled";
+  status: OrderStage;
+  version?: number;
+  activities?: OrderActivity[];
   createdAt: string;
   cancelledAt?: string;
+  cancelledBy?: "buyer" | "producer";
+  cancellationReason?: string;
   product: Pick<Lot, "product" | "variety" | "producer" | "town" | "region" | "image">;
   quantityKg: number;
   pricePerKg: number;

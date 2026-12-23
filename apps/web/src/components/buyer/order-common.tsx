@@ -1,6 +1,7 @@
 import { ProductVisual } from "@/components/lot-card";
 import type { DemoOrder } from "@/lib/buyer/types";
 import { number } from "@/lib/utils";
+import { orderLabels } from "@/lib/orders/workflow";
 
 export function OrderProduct({
   product,
@@ -25,10 +26,16 @@ export function OrderProduct({
     </div>
   );
 }
-export function OrderStatus({ status }: { status: DemoOrder["status"] }) {
+export function OrderStatus({
+  status,
+  producer = false,
+}: {
+  status: DemoOrder["status"];
+  producer?: boolean;
+}) {
   return (
     <span className={`buyer-status ${status}`}>
-      {status === "reserved" ? "Réservée" : "Annulée"}
+      {producer && status === "reserved" ? "À confirmer" : orderLabels[status]}
     </span>
   );
 }

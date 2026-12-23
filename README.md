@@ -46,6 +46,8 @@ Les brouillons sont stockés avec Dexie/IndexedDB dans le navigateur. Ils ne son
 
 Le parcours acheteur part d’une fiche du catalogue : quantité, récupération des produits, récapitulatif puis réservation de démonstration. Les commandes se retrouvent dans `/commandes`. Leur annulation restitue uniquement la quantité concernée. Voir [les règles du parcours acheteur](docs/parcours-acheteur.md).
 
+Le producteur retrouve ses commandes dans `/producteur/commandes` et peut les confirmer, démarrer leur préparation, les marquer prêtes ou refuser une demande avant acceptation. Le suivi acheteur reflète les mêmes états. Voir [les règles des commandes producteur](docs/commandes-producteur.md).
+
 La base PWA comprend un manifeste, des icônes et un service worker actif en production. L’installation sur téléphone nécessite HTTPS ; `localhost` permet les essais sur ordinateur. Un écran doit avoir été chargé avant de pouvoir être relu hors connexion. Les disponibilités du prototype sont fictives.
 
 Voir [les choix techniques et les points de raccordement](docs/frontend-mobile.md).

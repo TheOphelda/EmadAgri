@@ -23,7 +23,7 @@ import { AuthShell, authPaths } from "@/components/auth/auth-shell";
 
 const navigation = [
   { href: "/", label: "Accueil", icon: House },
-  { href: "/catalogue", label: "Marché", icon: LayoutGrid },
+  { href: "/producteur/commandes", label: "Commandes", icon: ShoppingBag },
   { href: "/lots/nouveau", label: "Déclarer", icon: Plus },
   { href: "/mes-lots", label: "Mes lots", icon: PackageOpen },
   { href: "/profil", label: "Profil", icon: UserRound },
@@ -33,6 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const agentMode = path === "/agent" || path.startsWith("/agent/");
   const buyerMode = path.startsWith("/catalogue") || path.startsWith("/commandes");
   const checkoutMode = path === "/commandes/nouvelle";
+  const producerOrdersMode = path.startsWith("/producteur/commandes");
   const currentNavigation = agentMode
     ? [
         { href: "/agent", label: "Terrain", icon: ClipboardCheck },
@@ -58,7 +59,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return <AuthShell online={online}>{children}</AuthShell>;
   }
   return (
-    <div className={cn("app-layout", buyerMode && "buyer-mode", checkoutMode && "checkout-view")}>
+    <div
+      className={cn(
+        "app-layout",
+        buyerMode && "buyer-mode",
+        checkoutMode && "checkout-view",
+        producerOrdersMode && "producer-orders-mode",
+      )}
+    >
       <a href="#contenu" className="skip-link">
         Aller au contenu
       </a>
@@ -72,7 +80,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Link>
         <p className="sidebar-tagline">Du champ au marché.</p>
         <p className="nav-caption">
-          {agentMode ? "AGENT · DÉMONSTRATION" : buyerMode ? "ESPACE ACHETEUR" : "MON ESPACE"}
+          {agentMode
+            ? "AGENT · DÉMONSTRATION"
+            : buyerMode
+              ? "ESPACE ACHETEUR"
+              : producerOrdersMode
+                ? "ESPACE PRODUCTEUR"
+                : "MON ESPACE"}
         </p>
         <nav aria-label="Navigation principale ordinateur">
           {currentNavigation.map(({ href, label, icon: Icon }) => (
@@ -108,8 +122,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
           <div className="header-actions">
             <span className="country-label">Sénégal</span>
-            {buyerMode ? (
-              <Link href="/commandes" className="icon-button" aria-label="Voir mes commandes">
+            {buyerMode || producerOrdersMode ? (
+              <Link
+                href={producerOrdersMode ? "/producteur/commandes" : "/commandes"}
+                className="icon-button"
+                aria-label={producerOrdersMode ? "Voir les commandes reçues" : "Voir mes commandes"}
+              >
                 <ShoppingBag size={22} />
               </Link>
             ) : (
@@ -134,7 +152,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ? "Hors connexion. Les simulations restent sur cet appareil et ne sont pas envoyées."
               : buyerMode
                 ? "Hors connexion. Reconnectez-vous pour réserver ou annuler."
-                : "Hors connexion. Vos brouillons restent sur cet appareil."}
+                : producerOrdersMode
+                  ? "Hors connexion. Reconnectez-vous pour modifier une commande."
+                  : "Hors connexion. Vos brouillons restent sur cet appareil."}
           </div>
         )}
         {workerError && (
@@ -178,7 +198,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="nav-icon">
                 <Icon size={23} aria-hidden="true" />
               </span>
-              <span>{label}</span>
+              <span>{href === "/producteur/commandes" ? "Reçues" : label}</span>
             </Link>
           ))}
         </nav>

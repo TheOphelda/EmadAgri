@@ -17,9 +17,11 @@ import { availableKg } from "@/lib/demo/lots";
 import { useDemoStock } from "@/hooks/use-demo-stock";
 import { StockState } from "@/components/stock-state";
 import { number } from "@/lib/utils";
+import { isProducerOrder } from "@/lib/producer/orders";
 
 export default function Home() {
-  const { lots, loaded, error, refresh } = useDemoStock();
+  const { lots, orders, loaded, error, refresh } = useDemoStock();
+  const received = orders.filter(isProducerOrder);
   const ownLots = lots.filter((lot) => lot.producer === "Moussa Ndiaye");
   const catalogLots = lots.filter(
     (lot) => lot.status === "verified" && lot.verifiedKg > lot.reservedKg,
@@ -77,6 +79,18 @@ export default function Home() {
         </div>
         <span className="hero-curve" aria-hidden="true" />
       </section>
+      {loaded && !error && received.length > 0 && (
+        <Link href="/producteur/commandes" className="producer-home-orders">
+          <div>
+            <strong>Commandes reçues</strong>
+            <p>
+              {received.filter((order) => order.status === "reserved").length} à confirmer ·{" "}
+              {received.filter((order) => order.status === "preparing").length} en préparation
+            </p>
+          </div>
+          <span>Consulter</span>
+        </Link>
+      )}
       <section aria-labelledby="quick-title">
         <div className="section-heading">
           <h2 id="quick-title">Que souhaitez-vous faire ?</h2>

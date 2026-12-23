@@ -13,7 +13,11 @@ export function OrdersList() {
   const { orders, loaded, error, refresh } = useDemoStock();
   const [filter, setFilter] = useState("all");
   const ownOrders = orders.filter((order) => order.buyerId === demoBuyerId);
-  const filtered = ownOrders.filter((order) => filter === "all" || order.status === filter);
+  const filtered = ownOrders.filter(
+    (order) =>
+      filter === "all" ||
+      (filter === "reserved" ? order.status !== "cancelled" : order.status === filter),
+  );
   return (
     <div className="page-content buyer-page">
       <div className="buyer-heading">

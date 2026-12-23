@@ -39,6 +39,8 @@ Deux confirmations préparées sur une même version ne s’écrasent pas. La se
 
 ## Annulation
 
+Le [suivi producteur](commandes-producteur.md) ajoute les états Confirmée, En préparation et Prête. L’annulation autonome acheteur décrite ici est limitée aux commandes encore réservées, avant acceptation. Un refus du producteur avant acceptation est également visible dans le suivi, avec son motif et la restitution de la réservation.
+
 L’annulation demande une confirmation explicite. Elle ne libère que la quantité de la commande concernée, conserve les autres réservations et ne modifie pas le stock physique. L’état annulé et sa date sont conservés. Une deuxième annulation de la même commande ne restitue pas de nouveau du stock.
 
 Le prototype n’a pas de consommation de stock, de livraison effective ou de règlement. Il ne propose donc pas d’annuler une quantité déjà livrée ou consommée. Le contrat serveur devra définir ces transitions et leurs autorisations avant activation réelle.
